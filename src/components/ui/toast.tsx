@@ -34,10 +34,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 }
 
 function ToastItem({ message, onDone }: { message: string; onDone: () => void }) {
+  // Keep the latest callback without restarting the 3-second timer on re-renders.
+  const onDoneRef = useRef(onDone);
   useEffect(() => {
-    const timer = setTimeout(onDone, 3000);
-    return () => clearTimeout(timer);
+    onDoneRef.current = onDone;
   }, [onDone]);
+  useEffect(() => {
+    const timer = setTimeout(() => onDoneRef.current(), 3000);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <div role="status" className="flex items-center gap-3 rounded-card bg-navy-900 px-5 py-4 text-white shadow-toast animate-toast-in">
       <CheckIcon size={18} className="text-white" />

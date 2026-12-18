@@ -18,10 +18,10 @@ const variants: Record<ButtonVariant, string> = {
   primary:
     "h-[49px] gap-2.5 rounded-full bg-coral-500 px-8 text-white shadow-button type-button hover:bg-coral-600 disabled:bg-coral-500/40 disabled:shadow-none aria-disabled:bg-coral-500/40 aria-disabled:shadow-none",
   danger:
-    "h-[49px] gap-2.5 rounded-full bg-red-500 px-8 text-white type-button hover:bg-red-500/90 disabled:opacity-40",
+    "h-[49px] gap-2.5 rounded-full bg-red-500 px-8 text-white type-button hover:bg-red-500/90 disabled:opacity-40 aria-disabled:opacity-40",
   outline:
-    "h-[51px] gap-2 rounded-full border-[1.5px] border-teal-500 bg-white px-7 text-teal-500 type-15-bold hover:bg-teal-50 disabled:border-teal-500/40 disabled:text-teal-500/45 disabled:hover:bg-white",
-  text: "gap-1.5 text-teal-500 type-15-bold hover:text-teal-600 disabled:opacity-45",
+    "h-[51px] gap-2 rounded-full border-[1.5px] border-teal-500 bg-white px-7 text-teal-500 type-15-bold hover:bg-teal-50 disabled:border-teal-500/40 disabled:text-teal-500/45 disabled:hover:bg-white aria-disabled:border-teal-500/40 aria-disabled:text-teal-500/45",
+  text: "gap-1.5 text-teal-500 type-15-bold hover:text-teal-600 disabled:opacity-45 aria-disabled:opacity-45",
 };
 
 type CommonProps = {

@@ -1,0 +1,26 @@
+"use client";
+
+import { BatchCard } from "@/components/ui/cards";
+import { readyBatches } from "@/lib/mock/create";
+import { useCreateBatch } from "./create-batch-context";
+
+/** Figma: Create batch 1 – Our design batches (+ batch picked). */
+export function BatchesPanel() {
+  const { pickedBatchId, setPickedBatchId } = useCreateBatch();
+  // TODO(api): GET /design-batches — the ready-made batches with their first four pictures.
+  return (
+    <section aria-label="Our design batches" className="rounded-card bg-grey-100 p-6">
+      <div className="grid grid-cols-4 gap-6">
+        {readyBatches.map((b) => (
+          <BatchCard
+            key={b.id}
+            name={b.name}
+            count={b.count}
+            selected={pickedBatchId === b.id}
+            onClick={() => setPickedBatchId(pickedBatchId === b.id ? null : b.id)}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
