@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Design tokens from the Figma file "POD Studio – Brandshipper style".
+ * Colours, spacing, radius, text styles and shadows match the variables and styles there.
+ * Tailwind's default palette is switched off so only design-system colours can be used.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-teal-50: #e8f7f9; /* selected items, active menu, hints */
+  --color-teal-500: #0fa8ba; /* main brand: header, links, outline buttons */
+  --color-teal-600: #0b8e9e; /* links on hover */
+  --color-teal-700: #0b7f8d; /* text on teal-50 labels */
+  --color-teal-footer: #22a7b8;
+  --color-coral-50: #fff3ee;
+  --color-coral-100: #ffe6dc;
+  --color-coral-500: #f98461; /* main button, current step */
+  --color-coral-600: #f2704b; /* main button hover */
+  --color-coral-700: #c2502c;
+  --color-navy-900: #1e2b45; /* main text; 55% = pop-up overlay */
+  --color-grey-100: #f6f7fb; /* stat cards, table heads, empty states */
+  --color-grey-200: #e3e7ec; /* borders, dividers */
+  --color-grey-400: #a3aab3; /* placeholders, inactive icons */
+  --color-grey-600: #6b7480; /* secondary text, menu icons */
+  --color-green-50: #e6f6ef;
+  --color-green-500: #22a06b;
+  --color-green-700: #17794f;
+  --color-red-50: #fdecec;
+  --color-red-500: #e5484d;
+  --color-blue-700: #245691;
+  --color-shopify-50: #e9f5e1;
+  --color-shopify-700: #5e8e3e;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-sans: var(--font-nunito-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-field: 6px;
+  --radius-card: 8px;
+  --radius-dropdown: 10px;
+  --radius-popup: 12px;
+
+  --shadow-button: 0 6px 16px 0 rgb(249 132 97 / 0.32);
+  --shadow-selected: 0 10px 24px 0 rgb(15 168 186 / 0.16);
+  --shadow-popup: 0 20px 48px 0 rgb(31 43 69 / 0.25);
+  --shadow-login: 0 24px 60px 0 rgb(13 51 89 / 0.28);
+  --shadow-dropdown: 0 12px 32px 0 rgb(31 43 69 / 0.16);
+  --shadow-toast: 0 8px 24px 0 rgb(0 0 0 / 0.2);
+  --shadow-phone: 0 6px 14px 0 rgb(31 43 69 / 0.12);
+
+  --animate-toast-in: toast-in 200ms ease-out;
+  --animate-fade-in: fade-in 150ms ease-out;
+  --animate-spin-slow: spin 1.2s linear infinite;
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Text styles (Figma: Text styles). Use with a colour class, e.g. "type-page text-navy-900". */
+@utility type-banner { font-size: 30px; font-weight: 700; line-height: 41px; }
+@utility type-page { font-size: 26px; font-weight: 700; line-height: 35px; }
+@utility type-popup { font-size: 24px; font-weight: 700; line-height: 33px; }
+@utility type-empty { font-size: 22px; font-weight: 700; line-height: 30px; }
+@utility type-section { font-size: 20px; font-weight: 700; line-height: 27px; }
+@utility type-card { font-size: 18px; font-weight: 700; line-height: 25px; }
+@utility type-item { font-size: 16px; font-weight: 700; line-height: 22px; }
+@utility type-number-big { font-size: 34px; font-weight: 700; line-height: 46px; }
+@utility type-number-medium { font-size: 28px; font-weight: 700; line-height: 38px; }
+@utility type-17-semibold { font-size: 17px; font-weight: 600; line-height: 23px; }
+@utility type-17-bold { font-size: 17px; font-weight: 700; line-height: 23px; }
+@utility type-15 { font-size: 15px; font-weight: 400; line-height: 20px; }
+@utility type-15-semibold { font-size: 15px; font-weight: 600; line-height: 20px; }
+@utility type-15-bold { font-size: 15px; font-weight: 700; line-height: 20px; }
+@utility type-15-paragraph { font-size: 15px; font-weight: 400; line-height: 1.55; }
+@utility type-14 { font-size: 14px; font-weight: 400; line-height: 19px; }
+@utility type-14-semibold { font-size: 14px; font-weight: 600; line-height: 19px; }
+@utility type-14-bold { font-size: 14px; font-weight: 700; line-height: 19px; }
+@utility type-13 { font-size: 13px; font-weight: 400; line-height: 18px; }
+@utility type-13-semibold { font-size: 13px; font-weight: 600; line-height: 18px; }
+@utility type-13-bold { font-size: 13px; font-weight: 700; line-height: 18px; }
+@utility type-12 { font-size: 12px; font-weight: 400; line-height: 16px; }
+@utility type-12-bold { font-size: 12px; font-weight: 700; line-height: 16px; }
+@utility type-button { font-size: 14px; font-weight: 800; line-height: 19px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+@layer base {
+  html {
+    color: var(--color-navy-900);
+    background: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 20px;
+  }
+  /* Keyboard focus: 2 px teal outline (Documentation → Buttons and fields). */
+  :focus-visible {
+    outline: 2px solid var(--color-teal-500);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  ::placeholder {
+    color: var(--color-grey-400);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
