@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Label } from "@/components/ui/badges";
 import { DesignTile } from "@/components/ui/cards";
+import { demoImages } from "@/lib/demo-images";
 import { sourceLabel, type DesignBatch } from "@/lib/mock/designs";
 import { MoreMenu } from "./more-menu";
 
@@ -12,8 +13,8 @@ export function DesignBatchCard({ batch, onRename, onDelete }: { batch: DesignBa
   return (
     <article className="flex flex-col gap-3.5 rounded-card border border-grey-200 bg-white p-3 transition-colors hover:border-teal-500">
       <Link href={href} tabIndex={-1} aria-hidden="true" className="grid grid-cols-2 gap-2">
-        {[0, 1, 2, 3].map((i) => (
-          <DesignTile key={i} className="h-[100px] w-full" />
+        {demoImages(batch.name, 4).map((src, i) => (
+          <DesignTile key={i} src={src} className="h-[100px] w-full" />
         ))}
       </Link>
       <div className="flex flex-col gap-2">

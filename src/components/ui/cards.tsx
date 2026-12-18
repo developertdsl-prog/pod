@@ -37,7 +37,7 @@ export function StatCard({
 
 /**
  * Figma: Design tile. A place for one design picture, 1:1.
- * The grey icon is shown while the picture loads (or when there is none, as in the mock data).
+ * The grey icon is shown when there is no picture.
  */
 export function DesignTile({ src, alt = "", size, iconSize = 28, className, children }: { src?: string; alt?: string; size?: number; iconSize?: number; className?: string; children?: ReactNode }) {
   return (
@@ -81,7 +81,7 @@ export function OptionCard({ icon, label, selected, className, ...props }: Compo
 }
 
 /** Figma: Batch card. A ready-made batch in Our design batches. */
-export function BatchCard({ name, count, selected, className, ...props }: ComponentProps<"button"> & { name: string; count: number; selected?: boolean }) {
+export function BatchCard({ name, count, images = [], selected, className, ...props }: ComponentProps<"button"> & { name: string; count: number; images?: string[]; selected?: boolean }) {
   return (
     <button
       type="button"
@@ -95,8 +95,13 @@ export function BatchCard({ name, count, selected, className, ...props }: Compon
     >
       <div className="grid grid-cols-2 gap-2">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="flex aspect-square items-center justify-center rounded-field bg-grey-100">
-            <ImageIcon className="text-grey-400" />
+          <div key={i} className="flex aspect-square items-center justify-center overflow-hidden rounded-field bg-grey-100">
+            {images[i] ? (
+              // eslint-disable-next-line @next/next/no-img-element -- design pictures come from any origin
+              <img src={images[i]} alt="" className="size-full object-cover" />
+            ) : (
+              <ImageIcon className="text-grey-400" />
+            )}
           </div>
         ))}
       </div>
@@ -113,7 +118,7 @@ export function BatchCard({ name, count, selected, className, ...props }: Compon
   );
 }
 
-/** Figma: Phone case mockup. A phone case with a design on it; the gradient stands in for the real design. */
+/** Figma: Phone case mockup. A phone case with a design on it; the gradient shows when there is no picture. */
 export function PhoneCase({ src, scale = 1, className }: { src?: string; scale?: number; className?: string }) {
   return (
     <div className={cn("relative shrink-0", className)} style={{ width: 120 * scale, height: 200 * scale }}>

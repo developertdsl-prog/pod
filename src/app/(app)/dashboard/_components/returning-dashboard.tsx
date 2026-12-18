@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Label, StatusBadge } from "@/components/ui/badges";
 import { DesignTile, Panel, PhoneCase, StatCard, TextLink } from "@/components/ui/cards";
 import { formatMoney, formatNumber, generatedBatches, notUploaded, orders, stores, topProducts, user } from "@/lib/data";
+import { demoImage } from "@/lib/demo-images";
 
 /** Figma: Dashboard. Opens after login, from the menu and the footer. */
 export function ReturningDashboard() {
@@ -33,7 +34,7 @@ export function ReturningDashboard() {
             {recentOrders.map((o) => (
               <li key={o.id}>
                 <Link href={`/orders/${o.id}`} className="flex items-center gap-3 border-t border-grey-200 py-3 hover:bg-grey-100/60">
-                  <DesignTile size={44} />
+                  <DesignTile size={44} src={demoImage(o.product)} />
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="type-14-semibold text-navy-900">{o.product}</span>
                     <span className="type-13 text-grey-600">
@@ -54,7 +55,7 @@ export function ReturningDashboard() {
               return (
                 <li key={b.id}>
                   <Link href={`/batches/${b.id}`} className="flex items-center gap-3 border-t border-grey-200 py-3 hover:bg-grey-100/60">
-                    <DesignTile size={44} />
+                    <DesignTile size={44} src={demoImage(b.name)} />
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="type-14-semibold text-navy-900">{b.name}</span>
                       <span className="type-13 text-grey-600">
@@ -81,7 +82,7 @@ export function ReturningDashboard() {
         <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4">
           {topProducts.map((p) => (
             <div key={p.name} className="flex flex-col items-center gap-1.5 rounded-card border border-grey-200 p-3 sm:p-5">
-              <PhoneCase />
+              <PhoneCase src={demoImage(p.name)} />
               <div className="flex flex-col items-center gap-[3px] py-2.5 text-center">
                 <p className="type-15-bold text-navy-900">{p.name}</p>
                 <p className="type-13 text-grey-600">{p.model}</p>

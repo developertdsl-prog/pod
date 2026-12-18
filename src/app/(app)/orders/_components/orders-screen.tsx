@@ -13,6 +13,7 @@ import { SearchField } from "@/components/ui/field";
 import { formatMoney, type Order } from "@/lib/data";
 import { ORDERS_PER_PAGE, orderStats } from "@/lib/mock/orders";
 import { Pagination } from "./pagination";
+import { demoImage } from "@/lib/demo-images";
 
 type Filter = "All" | Extract<Status, "New" | "Processing" | "Shipped" | "Delivered">;
 const FILTERS: Array<{ value: Filter; label: string }> = [
@@ -146,7 +147,7 @@ function OrdersList({ orders }: { orders: Order[] }) {
                 </td>
                 <td className="py-3 pr-4">
                   <span className="flex items-center gap-3">
-                    <DesignTile size={44} />
+                    <DesignTile size={44} src={demoImage(o.product)} />
                     <span className="flex min-w-0 flex-col gap-0.5">
                       <span className="truncate type-14-bold">{o.product}</span>
                       <span className="truncate type-12 text-grey-600">{o.model}</span>

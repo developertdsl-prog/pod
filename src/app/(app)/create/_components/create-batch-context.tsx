@@ -22,6 +22,7 @@ import {
   readyBatches,
   type CaseType,
 } from "@/lib/mock/create";
+import { demoImage } from "@/lib/demo-images";
 
 /* ------------------------------------------------------------------ Types */
 
@@ -80,7 +81,7 @@ export type Scenario =
 
 /* ------------------------------------------------------------------ Helpers */
 
-const DEFAULT_DESIGNS: Design[] = defaultDesignTitles.map((title, i) => ({ id: `default-${i + 1}`, title }));
+const DEFAULT_DESIGNS: Design[] = defaultDesignTitles.map((title, i) => ({ id: `default-${i + 1}`, title, src: demoImage(title) }));
 
 const DEFAULT_SELECTED_STORES = ["funny-cases-store", "funnycases_uk"];
 
@@ -133,7 +134,7 @@ const initialAi: AiState = {
 const initialPublish: PublishState = { status: "idle", open: false, total: 0, targets: [], failures: [] };
 
 function generatedDesigns(run: number, count: number): Design[] {
-  return Array.from({ length: count }, (_, i) => ({ id: `ai-${run}-${i}`, title: aiDesignTitle(i) }));
+  return Array.from({ length: count }, (_, i) => ({ id: `ai-${run}-${i}`, title: aiDesignTitle(i), src: demoImage(aiDesignTitle(i)) }));
 }
 
 /* ------------------------------------------------------------------ Context */
@@ -270,7 +271,7 @@ function useCreateBatchState() {
       setAi((a) => {
         if (a.status !== "generating") return a;
         const i = a.designs.length;
-        const designs = [...a.designs, { id: `ai-${a.run}-${i}`, title: aiDesignTitle(i) }];
+        const designs = [...a.designs, { id: `ai-${a.run}-${i}`, title: aiDesignTitle(i), src: demoImage(aiDesignTitle(i)) }];
         return { ...a, designs, status: designs.length >= a.total ? "done" : "generating" };
       });
     }, AI_MS_PER_DESIGN);
@@ -290,7 +291,7 @@ function useCreateBatchState() {
     if (source === "upload") return uploads.filter((u) => u.status === "done").map((u) => ({ id: u.id, title: u.title, src: u.src }));
     if (source === "ai") return ai.status === "done" ? ai.designs.filter((d) => !ai.deselected.includes(d.id)) : [];
     const batch = readyBatches.find((b) => b.id === pickedBatchId);
-    return batch ? batch.titles.map((title, i) => ({ id: `${batch.id}-${i}`, title })) : [];
+    return batch ? batch.titles.map((title, i) => ({ id: `${batch.id}-${i}`, title, src: demoImage(title) })) : [];
   }, [source, uploads, ai, pickedBatchId]);
 
   const usingDefaultDesigns = sourceDesigns.length === 0;
@@ -433,6 +434,7 @@ function useCreateBatchState() {
           id: `sample-${i}`,
           name: `design-${i + 1}.png`,
           title: defaultDesignTitles[i % defaultDesignTitles.length],
+          src: demoImage(defaultDesignTitles[i % defaultDesignTitles.length]),
           progress: i < ready ? 100 : i === ready ? 40 : 0,
           status: i < ready ? "done" : "uploading",
         }));

@@ -19,6 +19,7 @@ import { CASE_TYPE, failReasons, getBatchProducts, type BatchProduct, type Chann
 import { FixFailedProducts, type Reimported } from "./fix-failed-products";
 import { FixTitleModal } from "./fix-title-modal";
 import { ProgressBar, progressTone, toneText } from "./store-progress";
+import { demoImage } from "@/lib/demo-images";
 
 const PAGE_SIZE = 8;
 
@@ -212,7 +213,7 @@ export function BatchDetails({ batch }: { batch: GeneratedBatch }) {
               return (
                 <div key={p.id} role="row" className="flex items-center gap-4 border-t border-grey-200 px-5 py-3">
                   <div role="cell" className={`${cols[0]} flex items-center gap-3`}>
-                    <DesignTile size={44} />
+                    <DesignTile size={44} src={demoImage(p.title)} />
                     <div className="flex min-w-0 flex-col gap-0.5">
                       <span title={p.title} className="max-w-[241px] truncate type-14-semibold text-navy-900">
                         {p.title}

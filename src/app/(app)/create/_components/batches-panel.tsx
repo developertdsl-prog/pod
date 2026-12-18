@@ -1,6 +1,7 @@
 "use client";
 
 import { BatchCard } from "@/components/ui/cards";
+import { demoImage } from "@/lib/demo-images";
 import { readyBatches } from "@/lib/mock/create";
 import { useCreateBatch } from "./create-batch-context";
 
@@ -16,6 +17,7 @@ export function BatchesPanel() {
             key={b.id}
             name={b.name}
             count={b.count}
+            images={b.titles.slice(0, 4).map(demoImage)}
             selected={pickedBatchId === b.id}
             onClick={() => setPickedBatchId(pickedBatchId === b.id ? null : b.id)}
           />

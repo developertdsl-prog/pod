@@ -16,6 +16,7 @@ import { generatedBatches, type GeneratedBatch } from "@/lib/data";
 import { getFailedProducts, type BatchProduct } from "@/lib/mock/batches";
 import { FixFailedProducts, type Reimported } from "./fix-failed-products";
 import { StoreProgress } from "./store-progress";
+import { demoImage } from "@/lib/demo-images";
 
 type Row = GeneratedBatch & { failed: BatchProduct[] };
 type Filter = "all" | "errors" | "progress";
@@ -128,7 +129,7 @@ export function GeneratedBatches() {
               className="flex cursor-pointer items-center gap-4 border-t border-grey-200 px-5 py-3 transition-colors hover:bg-grey-100/60"
             >
               <div role="cell" className={`${cols[0]} flex items-center gap-3`}>
-                <DesignTile size={44} />
+                <DesignTile size={44} src={demoImage(r.name)} />
                 <div className="flex min-w-0 flex-col gap-0.5">
                   <Link href={`/batches/${r.id}`} onClick={(e) => e.stopPropagation()} className="truncate type-14-bold text-navy-900 hover:text-teal-500">
                     {r.name}

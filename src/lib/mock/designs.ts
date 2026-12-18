@@ -3,6 +3,8 @@
  * Every uploaded or generated batch is saved here. Replace with real API calls later.
  */
 
+import { demoImage, demoImages } from "@/lib/demo-images";
+
 export type DesignSource = "ai" | "upload";
 
 export type DesignBatch = {
@@ -18,7 +20,7 @@ export type DesignBatch = {
 export type Design = {
   id: string;
   title: string;
-  /** Picture URL. Empty in the mock data, so a placeholder tile is shown. */
+  /** Picture URL. The mock data uses the demo pictures in public/demo/designs. */
   src?: string;
 };
 
@@ -108,10 +110,11 @@ const funnyDogTitles = [
 /** The designs of one batch, in order. */
 export function getDesigns(batch: DesignBatch): Design[] {
   const singular = batch.name.replace(/s$/, "");
-  return Array.from({ length: batch.count }, (_, i) => ({
-    id: `${batch.id}-${i + 1}`,
-    title: batch.id === "funny-dogs" ? funnyDogTitles[i] : `${singular} ${i + 1}`,
-  }));
+  const pictures = demoImages(batch.name, batch.count);
+  return Array.from({ length: batch.count }, (_, i) => {
+    const title = batch.id === "funny-dogs" ? funnyDogTitles[i] : `${singular} ${i + 1}`;
+    return { id: `${batch.id}-${i + 1}`, title, src: batch.id === "funny-dogs" ? demoImage(title) : pictures[i] };
+  });
 }
 
 /** "Generated with AI" or "Uploaded", as on the batch label. */

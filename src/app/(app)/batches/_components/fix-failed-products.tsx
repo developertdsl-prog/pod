@@ -6,6 +6,7 @@ import { DesignTile } from "@/components/ui/cards";
 import { Checkbox } from "@/components/ui/controls";
 import { cn } from "@/lib/cn";
 import { CASE_TYPE, EBAY_NAME_LIMIT, failReasons, productName, type BatchProduct } from "@/lib/mock/batches";
+import { demoImage } from "@/lib/demo-images";
 
 const SHOWN = 3;
 
@@ -63,7 +64,7 @@ export function FixFailedProducts({
           const fits = nameLength(p) <= EBAY_NAME_LIMIT;
           return (
             <li key={p.id} className="flex items-center gap-3.5 py-2.5">
-              <DesignTile size={44} iconSize={28} />
+              <DesignTile size={44} iconSize={28} src={demoImage(p.title)} />
               <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <input
                   aria-label={`Title of ${p.title}, ${p.model}`}

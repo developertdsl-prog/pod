@@ -8,6 +8,7 @@ import { DesignTile } from "@/components/ui/cards";
 import { cn } from "@/lib/cn";
 import { formatMoney } from "@/lib/data";
 import { getOrderDetails, type TimelineStep } from "@/lib/mock/orders";
+import { demoImage } from "@/lib/demo-images";
 
 function BackLink() {
   return (
@@ -81,7 +82,7 @@ export async function OrderDetails({ params }: { params: Promise<{ id: string }>
           <section className="flex flex-col gap-3.5 rounded-card border border-grey-200 bg-white p-6">
             <h2 className="type-card text-navy-900">Products</h2>
             <div className="flex items-center gap-4">
-              <DesignTile size={88} />
+              <DesignTile size={88} src={demoImage(order.product)} />
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <p className="type-item text-navy-900">{order.product}</p>
                 <p className="type-14 text-grey-600">{order.model}</p>
