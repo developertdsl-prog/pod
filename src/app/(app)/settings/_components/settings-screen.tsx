@@ -89,11 +89,11 @@ export function SettingsScreen({ openPassword = false }: { openPassword?: boolea
         <PageHeader title="Settings" subtitle="Your account and default product settings" />
 
         <Card title="Account">
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
             <Input id="settings-name" label="Name" autoComplete="name" value={values.name} onChange={set("name")} error={errors.name} />
             <Input id="settings-email" label="Email" type="email" autoComplete="email" value={values.email} onChange={set("email")} error={errors.email} />
           </div>
-          <div className="flex items-end gap-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-6">
             <Input
               label="Password"
               type="password"
@@ -101,7 +101,7 @@ export function SettingsScreen({ openPassword = false }: { openPassword?: boolea
               readOnly
               tabIndex={-1}
               aria-describedby="settings-password-note"
-              wrapperClassName="flex-1"
+              wrapperClassName="sm:flex-1"
             />
             <span id="settings-password-note" className="sr-only">
               Hidden. Use Change password to set a new one.
@@ -133,7 +133,7 @@ export function SettingsScreen({ openPassword = false }: { openPassword?: boolea
             onChange={set("description")}
             className="min-h-[120px]"
           />
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-2 gap-4 sm:gap-6">
             <Input
               id="settings-price"
               label="Price per product"
@@ -178,7 +178,7 @@ export function SettingsScreen({ openPassword = false }: { openPassword?: boolea
 
 function Card({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-5 rounded-card border border-grey-200 bg-white p-7">
+    <section className="flex flex-col gap-5 rounded-card border border-grey-200 bg-white p-5 sm:p-7">
       <div className="flex flex-col gap-1">
         <h2 className="type-section text-navy-900">{title}</h2>
         {subtitle && <p className="type-15 text-grey-600">{subtitle}</p>}

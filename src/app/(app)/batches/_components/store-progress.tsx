@@ -31,10 +31,10 @@ export function ProgressBar({ value, total, tone, className }: { value: number; 
 }
 
 /** Figma: Store cell in Generated batches. "276 / 288" with a bar under it. */
-export function StoreProgress({ value, total, uploading }: { value: number; total: number; uploading?: boolean }) {
+export function StoreProgress({ value, total, uploading, className }: { value: number; total: number; uploading?: boolean; className?: string }) {
   const tone = progressTone(value, total, uploading);
   return (
-    <div className="flex w-[110px] flex-col gap-1.5">
+    <div className={cn("flex w-[110px] flex-col gap-1.5", className)}>
       <span className={cn("type-14-bold", tones[tone].text)}>
         {value} / {total}
       </span>

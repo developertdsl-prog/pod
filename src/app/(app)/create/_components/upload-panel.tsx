@@ -54,7 +54,7 @@ export function UploadPanel() {
 
   if (!hasFiles) {
     return (
-      <div {...dropProps} className={cn(dropzoneBorder, "flex flex-col items-center justify-center gap-5 py-12")}>
+      <div {...dropProps} className={cn(dropzoneBorder, "flex flex-col items-center justify-center gap-5 px-4 py-8 sm:py-12")}>
         {input}
         <span className="flex size-20 items-center justify-center rounded-full bg-coral-50">
           <UploadIcon size={44} />
@@ -70,16 +70,16 @@ export function UploadPanel() {
 
   return (
     <>
-      <div {...dropProps} className={cn(dropzoneBorder, "flex items-center gap-5 px-6 py-5")}>
+      <div {...dropProps} className={cn(dropzoneBorder, "flex flex-wrap items-center gap-x-5 gap-y-4 px-4 py-4 sm:flex-nowrap sm:px-6 sm:py-5")}>
         {input}
         <span className="flex size-[52px] shrink-0 items-center justify-center rounded-full bg-coral-50">
           <UploadIcon size={30} />
         </span>
-        <div className="flex flex-1 flex-col gap-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="type-card text-navy-900">{dragging ? "Drop the files here" : "Add more files"}</p>
           <p className="type-14 text-grey-600">PNG, up to {UPLOAD_LIMITS.maxFiles} at once, 50 MB each</p>
         </div>
-        <Button variant="outline" onClick={browse}>
+        <Button variant="outline" onClick={browse} className="max-sm:w-full">
           Browse files
         </Button>
       </div>
@@ -94,11 +94,11 @@ export function UploadPanel() {
             </p>
           </>
         ) : (
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
             <h2 className="type-card text-navy-900">
               {ready} {ready === 1 ? "design" : "designs"} uploaded
             </h2>
-            <button type="button" onClick={removeAllUploads} className="type-14-bold text-teal-500 hover:text-teal-600">
+            <button type="button" onClick={removeAllUploads} className="py-2.5 type-14-bold text-teal-500 hover:text-teal-600 sm:py-0">
               Remove all
             </button>
           </div>
@@ -110,8 +110,8 @@ export function UploadPanel() {
               {uploadErrors.length} {uploadErrors.length === 1 ? "file was" : "files were"} not uploaded
             </p>
             {uploadErrors.map((e, i) => (
-              <p key={`${e.name}-${i}`} className="flex gap-1.5 type-14 text-navy-900">
-                <span className="type-14-semibold">{e.name}</span>
+              <p key={`${e.name}-${i}`} className="flex flex-wrap gap-x-1.5 type-14 text-navy-900">
+                <span className="break-all type-14-semibold">{e.name}</span>
                 <span>- {e.reason}</span>
               </p>
             ))}
@@ -119,7 +119,7 @@ export function UploadPanel() {
         )}
 
         {uploads.length > 0 && (
-          <ul className="grid grid-cols-5 gap-4">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-5">
             {uploads.map((u) => (
               <li key={u.id} className="group relative">
                 <Tile src={u.status === "done" ? u.src : undefined} alt={u.title} className={cn("h-[165px] transition-opacity", u.status !== "done" && "opacity-45")} />
@@ -128,7 +128,7 @@ export function UploadPanel() {
                     type="button"
                     onClick={() => removeUpload(u.id)}
                     aria-label={`Remove ${u.name}`}
-                    className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-full bg-white text-[13px] font-bold text-grey-600 opacity-0 shadow-dropdown transition-opacity hover:text-red-500 focus-visible:opacity-100 group-hover:opacity-100"
+                    className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-full bg-white text-[13px] font-bold text-grey-600 opacity-0 shadow-dropdown transition-opacity before:absolute before:-inset-1.5 before:content-[''] hover:text-red-500 focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
                   >
                     ✕
                   </button>

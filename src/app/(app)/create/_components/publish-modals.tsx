@@ -226,7 +226,7 @@ export function PublishModal({ onFix }: { onFix: () => void }) {
       >
         {publish.targets.map((t) => (
           <div key={t.storeId} className="flex flex-col gap-2">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-x-4">
               <span className="type-item text-navy-900">{t.label}</span>
               <span className="type-15-semibold text-grey-600">
                 {formatNumber(t.done)} / {formatNumber(t.total)}
@@ -249,9 +249,9 @@ export function PublishModal({ onFix }: { onFix: () => void }) {
 
   return (
     <CenteredDialog onClose={close} title="Your products are live">
-      <div className="flex w-full flex-col gap-2.5 rounded-card bg-grey-100 px-5 py-4">
+      <div className="flex w-full flex-col gap-2.5 rounded-card bg-grey-100 px-4 py-4 sm:px-5">
         {publish.targets.map((t) => (
-          <div key={t.storeId} className="flex items-center justify-between">
+          <div key={t.storeId} className="flex flex-wrap items-center justify-between gap-x-4 text-left">
             <span className="type-15-semibold text-navy-900">{t.label}</span>
             <span className={cn("type-15-bold", t.failed > 0 ? "text-red-500" : "text-green-500")}>
               {formatNumber(t.total - t.failed)} of {formatNumber(t.total)} published
@@ -267,7 +267,7 @@ export function PublishModal({ onFix }: { onFix: () => void }) {
       ) : (
         <p className="type-15 text-grey-600">Every product was uploaded. You can see them in Generated batches.</p>
       )}
-      <div className="flex items-center justify-center gap-4">
+      <div className="flex w-full flex-col-reverse items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
         {failed > 0 ? (
           <>
             <Button variant="outline" onClick={createNew}>
@@ -317,7 +317,7 @@ function CenteredDialog({ title, onClose, children }: { title: ReactNode; onClos
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-navy-900/55 px-4 pb-[120px] pt-[220px] animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-navy-900/55 px-3 pb-10 pt-6 animate-fade-in sm:px-4 sm:pb-[120px] sm:pt-[120px] lg:pt-[220px]"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
@@ -326,9 +326,9 @@ function CenteredDialog({ title, onClose, children }: { title: ReactNode; onClos
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative flex w-full max-w-[560px] flex-col items-center gap-5 rounded-popup bg-white px-10 py-12 text-center shadow-popup outline-none"
+        className="relative flex w-full max-w-[560px] flex-col items-center gap-5 rounded-popup bg-white px-6 pb-8 pt-10 text-center shadow-popup outline-none sm:px-10 sm:py-12"
       >
-        <button type="button" onClick={onClose} aria-label="Close" className="absolute right-6 top-5 px-1 text-[20px] leading-[27px] text-grey-600 hover:text-navy-900">
+        <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 flex size-10 items-center justify-center text-[20px] leading-[27px] text-grey-600 hover:text-navy-900 sm:right-6 sm:top-5 sm:size-auto sm:px-1">
           ✕
         </button>
         <span className="flex size-[72px] items-center justify-center rounded-full bg-green-50 text-green-500">

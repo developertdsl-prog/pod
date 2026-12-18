@@ -32,7 +32,7 @@ export function MoreMenu({ label, items }: { label: string; items: MenuItem[] })
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className={cn("-mr-1 rounded-field px-1 type-12-bold tracking-[1px] transition-colors hover:text-navy-900", open ? "text-navy-900" : "text-grey-400")}
+        className={cn("relative -mr-1 rounded-field px-1 type-12-bold after:absolute after:-inset-x-1.5 after:-inset-y-3 after:content-[''] tracking-[1px] transition-colors hover:text-navy-900", open ? "text-navy-900" : "text-grey-400")}
       >
         •••
       </button>

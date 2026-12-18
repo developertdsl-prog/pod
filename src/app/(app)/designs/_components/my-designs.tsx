@@ -25,6 +25,13 @@ const filters: Array<{ value: Filter; label: string }> = [
   { value: "upload", label: "Uploaded" },
 ];
 
+/**
+ * Filter chips on phones and small tablets: one row that scrolls sideways, running to the screen edges
+ * (the negative margins match the page padding). From 768 px they wrap as in Figma.
+ */
+export const CHIP_SCROLL_ROW =
+  "max-md:-mx-4 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-4 max-md:[scrollbar-width:none] max-md:[&>*]:shrink-0 sm:max-md:-mx-6 sm:max-md:px-6";
+
 export const UPLOAD_HREF = "/create?mode=upload";
 export const GENERATE_HREF = "/create?mode=ai";
 
@@ -105,7 +112,7 @@ export function MyDesigns() {
     <div className="flex flex-col gap-7">
       <PageHeader title="My designs" subtitle="All designs you uploaded or generated with AI" actions={<AddDesignsActions />} />
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
         <SearchField
           placeholder="Search designs"
           aria-label="Search designs"
@@ -123,6 +130,7 @@ export function MyDesigns() {
             setFilter(v);
             setPage(1);
           }}
+          className={CHIP_SCROLL_ROW}
         />
       </div>
 
@@ -142,7 +150,7 @@ export function MyDesigns() {
         )
       ) : (
         <>
-          <div className="grid grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 xl:grid-cols-4">
             {shown.map((b) => (
               <DesignBatchCard key={b.id} batch={b} onRename={() => openRename(b)} onDelete={() => setDeleting(b)} />
             ))}

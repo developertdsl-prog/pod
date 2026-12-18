@@ -11,6 +11,8 @@ import { ChipGroup } from "@/components/ui/controls";
 import { SearchField } from "@/components/ui/field";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
+import { CHIP_SCROLL_ROW } from "@/app/(app)/designs/_components/my-designs";
+import { HEADER_ACTIONS } from "@/app/(app)/designs/_components/open-batch";
 import { Pagination } from "@/app/(app)/designs/_components/pagination";
 import { NothingFound } from "@/app/(app)/designs/_components/nothing-found";
 import { stores, type GeneratedBatch } from "@/lib/data";
@@ -25,8 +27,19 @@ const PAGE_SIZE = 8;
 
 type Filter = "all" | "published" | "failed" | "uploading";
 
-/** Column widths from Figma (Table → Head): 330, 180, 130, 216, 110 with 16 px between. */
-const cols = ["w-[330px]", "w-[180px]", "w-[130px]", "w-[216px]", "w-[110px]"];
+/**
+ * Column widths from Figma (Table → Head): 330, 180, 130, 216, 110 with 16 px between.
+ * Below 1280 px there is no table: each product is a card with small labels over the values.
+ */
+const cols = ["xl:w-[330px]", "xl:w-[180px]", "xl:w-[130px]", "xl:w-[216px]", "xl:w-[110px]"];
+
+/** The column name shown over a value in the card layout (phones and tablets). */
+function CellLabel({ children }: { children: string }) {
+  return <span className="type-12 text-grey-600 xl:hidden">{children}</span>;
+}
+
+/** Text buttons in the table: at least 40 px tall for touch below 1280 px. */
+const rowAction = "min-h-10 type-14-bold text-teal-500 hover:text-teal-600 xl:min-h-0";
 
 const isFailed = (p: BatchProduct) => p.shopify === "Failed" || p.ebay === "Failed";
 const isPublished = (p: BatchProduct) => p.shopify === "Published" && p.ebay === "Published";
@@ -53,7 +66,7 @@ function ChannelCell({ status, reason }: { status: ChannelStatus; reason?: strin
 function ChannelStat({ title, value, total, uploading }: { title: string; value: number; total: number; uploading?: boolean }) {
   const tone = progressTone(value, total, uploading);
   return (
-    <div className="flex flex-col gap-1.5 rounded-card bg-grey-100 px-6 py-[22px]">
+    <div className="flex flex-col gap-1.5 rounded-card bg-grey-100 px-5 py-4 md:px-6 md:py-[22px]">
       <p className="type-15-semibold text-grey-600">{title}</p>
       <p className={cn("type-number-medium", toneText(tone))}>
         {value} / {total}
@@ -143,7 +156,7 @@ export function BatchDetails({ batch }: { batch: GeneratedBatch }) {
 
   return (
     <div className="flex flex-col gap-7">
-      <div className="flex items-center justify-between gap-6">
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
         <div className="flex min-w-0 flex-col gap-1">
           <Link href="/batches" className="flex w-fit items-center gap-1.5 type-14-bold text-teal-500 hover:text-teal-600">
             <ArrowLeftIcon size={16} />
@@ -154,7 +167,7 @@ export function BatchDetails({ batch }: { batch: GeneratedBatch }) {
             {batch.designs} designs on {models} phone models, {batch.uploading ? `publishing since ${date}` : `published on ${date}`}
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-4">
+        <div className={HEADER_ACTIONS}>
           <Button variant="outline" href={`/designs/${batch.id}`}>
             Open designs
           </Button>
@@ -164,13 +177,13 @@ export function BatchDetails({ batch }: { batch: GeneratedBatch }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
-        <StatCard title="Products in this batch" value={total} note="Soft case" />
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
+        <StatCard title="Products in this batch" value={total} note="Soft case" className="max-md:px-5 max-md:py-4 sm:col-span-2 md:col-span-1" />
         <ChannelStat title="Uploaded to Shopify" value={shopify} total={total} uploading={batch.uploading} />
         <ChannelStat title="Uploaded to eBay" value={ebay} total={total} uploading={batch.uploading} />
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
         <SearchField
           placeholder="Search by title or phone model"
           aria-label="Search products"
@@ -188,6 +201,7 @@ export function BatchDetails({ batch }: { batch: GeneratedBatch }) {
             setFilter(v);
             setPage(1);
           }}
+          className={CHIP_SCROLL_ROW}
         />
       </div>
 
@@ -195,8 +209,8 @@ export function BatchDetails({ batch }: { batch: GeneratedBatch }) {
         <NothingFound query={query.trim()} what="products" onClear={() => setQuery("")} />
       ) : (
         <>
-          <div role="table" aria-label="Products" className="overflow-hidden rounded-card border border-grey-200">
-            <div role="row" className="flex items-center gap-4 bg-grey-100 px-5 py-3">
+          <div role="table" aria-label="Products" className="flex flex-col gap-3 xl:block xl:overflow-hidden xl:rounded-card xl:border xl:border-grey-200">
+            <div role="row" className="hidden items-center gap-4 bg-grey-100 px-5 py-3 xl:flex">
               {["Product", "Phone model", "Shopify", "eBay", ""].map((h, i) => (
                 <span key={i} role="columnheader" className={`${cols[i]} type-13-bold text-grey-600`}>
                   {h}
@@ -204,39 +218,47 @@ export function BatchDetails({ batch }: { batch: GeneratedBatch }) {
               ))}
             </div>
             {shown.length === 0 && (
-              <p className="border-t border-grey-200 px-5 py-6 type-14 text-grey-600">
+              <p className="rounded-card border border-grey-200 px-5 py-6 type-14 text-grey-600 xl:rounded-none xl:border-x-0 xl:border-b-0">
                 {filter === "failed" ? "All products got to your stores." : "No products here yet."}
               </p>
             )}
             {shown.map((p) => {
               const reason = p.reason ? failReasons[p.reason] : null;
               return (
-                <div key={p.id} role="row" className="flex items-center gap-4 border-t border-grey-200 px-5 py-3">
-                  <div role="cell" className={`${cols[0]} flex items-center gap-3`}>
+                <div key={p.id} role="row" className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 rounded-card border border-grey-200 p-4 xl:flex xl:gap-4 xl:rounded-none xl:border-x-0 xl:border-b-0 xl:px-5 xl:py-3">
+                  <div role="cell" className={`${cols[0]} flex min-w-0 items-center gap-3 xl:min-w-[auto]`}>
                     <DesignTile size={44} src={demoImage(p.title)} />
                     <div className="flex min-w-0 flex-col gap-0.5">
-                      <span title={p.title} className="max-w-[241px] truncate type-14-semibold text-navy-900">
+                      <span title={p.title} className="truncate type-14-semibold text-navy-900 xl:max-w-[241px]">
                         {p.title}
                       </span>
-                      <span className="type-12 text-grey-600">{CASE_TYPE.charAt(0) + CASE_TYPE.slice(1).toLowerCase()}</span>
+                      <span className="type-12 text-grey-600">
+                        {CASE_TYPE.charAt(0) + CASE_TYPE.slice(1).toLowerCase()}
+                        <span className="xl:hidden">, {p.model}</span>
+                      </span>
                     </div>
                   </div>
-                  <span role="cell" className={`${cols[1]} type-14 text-navy-900`}>
-                    {p.model}
-                  </span>
-                  <div role="cell" className={cols[2]}>
-                    <ChannelCell status={p.shopify} />
+                  <div className="col-span-2 row-start-2 grid grid-cols-2 gap-x-4 gap-y-3 xl:contents">
+                    {/* Below 1280 px the phone model is shown under the title instead. */}
+                    <span role="cell" className={`${cols[1]} hidden type-14 text-navy-900 xl:block`}>
+                      {p.model}
+                    </span>
+                    <div role="cell" className={`${cols[2]} flex flex-col items-start gap-1 xl:block`}>
+                      <CellLabel>Shopify</CellLabel>
+                      <ChannelCell status={p.shopify} />
+                    </div>
+                    <div role="cell" className={`${cols[3]} flex flex-col items-start gap-1 xl:block`}>
+                      <CellLabel>eBay</CellLabel>
+                      <ChannelCell status={p.ebay} reason={reason?.short} />
+                    </div>
                   </div>
-                  <div role="cell" className={cols[3]}>
-                    <ChannelCell status={p.ebay} reason={reason?.short} />
-                  </div>
-                  <div role="cell" className={cols[4]}>
+                  <div role="cell" className={`${cols[4]} col-start-2 row-start-1 -my-2 empty:hidden xl:my-0 xl:empty:block`}>
                     {p.ebay === "Failed" && reason?.fix === "title" ? (
-                      <button type="button" onClick={() => setFixing(p)} className="type-14-bold text-teal-500 hover:text-teal-600">
+                      <button type="button" onClick={() => setFixing(p)} className={rowAction}>
                         Fix title
                       </button>
                     ) : p.ebay === "Failed" ? (
-                      <button type="button" onClick={() => tryAgain(p)} className="type-14-bold text-teal-500 hover:text-teal-600">
+                      <button type="button" onClick={() => tryAgain(p)} className={rowAction}>
                         Try again
                       </button>
                     ) : isUploading(p) ? null : (
@@ -245,7 +267,7 @@ export function BatchDetails({ batch }: { batch: GeneratedBatch }) {
                         href={shop ? `https://${shop.url}` : "#"}
                         target="_blank"
                         rel="noreferrer"
-                        className="type-14-bold text-teal-500 hover:text-teal-600"
+                        className={`inline-flex items-center xl:inline ${rowAction}`}
                       >
                         View
                       </a>

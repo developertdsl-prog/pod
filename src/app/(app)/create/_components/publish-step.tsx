@@ -54,10 +54,10 @@ export function PublishStep({ scenario }: { scenario?: Scenario }) {
 
   return (
     <StepShell step={3} icon={<StoreIcon size={30} />} title="3. Preview & publish" subtitle="Give each design a title. Product names and descriptions are filled in for you">
-      <div className="flex items-start gap-6">
-        <section className="flex w-[708px] shrink-0 flex-col rounded-card border border-grey-200 bg-white p-6" aria-label="Designs">
-          <div className="flex items-center justify-between pb-4">
-            <div className="flex items-center gap-3">
+      <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+        <section className="flex w-full min-w-0 flex-col rounded-card border border-grey-200 bg-white p-4 sm:p-6 xl:w-[708px]" aria-label="Designs">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pb-3 sm:pb-4">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <h2 className="type-card text-navy-900">
                 {formatNumber(designs.length)} {designs.length === 1 ? "design" : "designs"}
               </h2>
@@ -66,7 +66,7 @@ export function PublishStep({ scenario }: { scenario?: Scenario }) {
             <button
               type="button"
               onClick={() => setDescriptionModal({ open: true, designId: null })}
-              className="flex items-center gap-1.5 type-14-bold text-teal-500 hover:text-teal-600"
+              className="flex items-center gap-1.5 py-2.5 type-14-bold text-teal-500 hover:text-teal-600 sm:py-0"
             >
               <EditIcon />
               Edit default description
@@ -75,8 +75,8 @@ export function PublishStep({ scenario }: { scenario?: Scenario }) {
 
           <FailedProducts ref={failedRef} />
 
-          <div className="flex items-center gap-3 pb-2 pt-4">
-            <div className="relative w-[280px]">
+          <div className="flex flex-wrap items-center gap-3 pb-2 pt-4">
+            <div className="relative w-full sm:w-[280px]">
               <input
                 type="search"
                 value={query}
@@ -117,8 +117,8 @@ export function PublishStep({ scenario }: { scenario?: Scenario }) {
             <span className="type-13 text-grey-600">per page</span>
           </div>
 
-          <table className="w-full border-separate border-spacing-0">
-            <thead>
+          <table className="block w-full border-separate border-spacing-0 md:table">
+            <thead className="hidden md:table-header-group">
               <tr className="text-left type-12-bold text-grey-600">
                 <th className="w-[62px] py-2 font-bold">Design</th>
                 <th className="w-[262px] py-2 font-bold">Title</th>
@@ -126,7 +126,7 @@ export function PublishStep({ scenario }: { scenario?: Scenario }) {
                 <th className="py-2 font-bold">Description</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="block md:table-row-group">
               {rows.map((d) => (
                 <DesignRow
                   key={d.id}
@@ -140,8 +140,8 @@ export function PublishStep({ scenario }: { scenario?: Scenario }) {
                 />
               ))}
               {rows.length === 0 && (
-                <tr>
-                  <td colSpan={4} className="py-10 text-center type-15 text-grey-600">
+                <tr className="block md:table-row">
+                  <td colSpan={4} className="block py-10 text-center type-15 text-grey-600 md:table-cell">
                     No titles match “{query}”.
                   </td>
                 </tr>
@@ -149,12 +149,12 @@ export function PublishStep({ scenario }: { scenario?: Scenario }) {
             </tbody>
           </table>
 
-          <div className="flex items-center justify-between py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 py-4">
             <p className="type-13 text-grey-600">
               Showing {from}–{to} of {formatNumber(filtered.length)} designs
             </p>
             {pages > 1 && (
-              <nav aria-label="Pages" className="flex gap-2">
+              <nav aria-label="Pages" className="flex flex-wrap gap-2">
                 {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
                   <button
                     key={n}
@@ -162,7 +162,7 @@ export function PublishStep({ scenario }: { scenario?: Scenario }) {
                     onClick={() => setPage(n)}
                     aria-current={n === current ? "page" : undefined}
                     className={cn(
-                      "flex size-8 items-center justify-center rounded-full type-13-bold",
+                      "flex size-10 items-center justify-center rounded-full type-13-bold sm:size-8",
                       n === current ? "bg-coral-500 text-white" : "bg-grey-100 text-navy-900 hover:bg-grey-200",
                     )}
                   >
@@ -174,7 +174,7 @@ export function PublishStep({ scenario }: { scenario?: Scenario }) {
           </div>
         </section>
 
-        <div className="flex w-[340px] shrink-0 flex-col gap-6">
+        <div className="grid gap-6 md:grid-cols-2 md:items-start xl:flex xl:items-stretch xl:w-[340px] xl:shrink-0 xl:flex-col">
           <PublishTo onConnect={() => setConnectOpen(true)} />
           <Summary tooLong={tooLong} onShowFailures={showFailures} />
         </div>
@@ -211,11 +211,11 @@ function DesignRow({
   const over = tooLong && tooLong.length > EBAY_MAX_NAME ? tooLong.length : 0;
   const errorId = `${design.id}-too-long`;
   return (
-    <tr className="align-middle">
-      <td className="py-2 pr-3.5">
+    <tr className="grid grid-cols-[48px_minmax(0,1fr)] gap-x-3 gap-y-1.5 border-t border-grey-200 py-3 align-middle first:border-t-0 md:table-row md:border-t-0 md:py-0">
+      <td className="row-span-3 block md:table-cell md:py-2 md:pr-3.5">
         <Tile src={design.src} alt="" className="size-12" />
       </td>
-      <td className="py-2 pr-3.5">
+      <td className="block md:table-cell md:py-2 md:pr-3.5">
         <input
           value={design.title}
           onChange={(e) => onTitle(e.target.value)}
@@ -223,24 +223,25 @@ function DesignRow({
           aria-invalid={over ? true : undefined}
           aria-describedby={over ? errorId : undefined}
           className={cn(
-            "h-[39px] w-[248px] rounded-field border bg-white px-3 type-14 text-navy-900 outline-none focus:border-teal-500",
+            "h-10 w-full rounded-field border bg-white px-3 type-14 text-navy-900 outline-none focus:border-teal-500 md:h-[39px] md:w-[248px] xl:w-full",
             over ? "border-red-500 focus:border-red-500" : "border-grey-200",
           )}
         />
       </td>
-      <td className="py-2 pr-3.5">
-        <p className="w-[230px] type-13 text-grey-600">
+      <td className="block md:table-cell md:py-2 md:pr-3.5">
+        <p className="type-13 text-grey-600 md:w-[230px] xl:w-full">
           {firstName}
           {more > 0 && ` +${more}`}
         </p>
         {over > 0 && (
-          <p id={errorId} className="w-[230px] pt-0.5 type-12 text-red-500">
+          <p id={errorId} className="pt-0.5 type-12 text-red-500 md:w-[230px] xl:w-full">
             Too long for eBay: {over} of {EBAY_MAX_NAME} characters
           </p>
         )}
       </td>
-      <td className="py-2">
-        <button type="button" onClick={onEdit} className="type-13-bold text-teal-500 hover:text-teal-600">
+      <td className="block md:table-cell md:py-2">
+        <span className="type-13 text-grey-600 md:hidden">Description: </span>
+        <button type="button" onClick={onEdit} className="-my-2.5 whitespace-nowrap py-2.5 type-13-bold text-teal-500 hover:text-teal-600 md:my-0 md:py-0">
           {custom ? "Custom" : "Default"}, Edit
         </button>
       </td>
@@ -255,13 +256,13 @@ function FailedProducts({ ref }: { ref: Ref<HTMLDivElement> }) {
   const total = publish.failures.reduce((sum, f) => sum + f.count, 0);
 
   return (
-    <div ref={ref} role="region" aria-label="Products that were not uploaded" className="mb-2 flex scroll-mt-6 flex-col gap-3 rounded-card bg-red-50 px-5 py-4">
-      <div className="flex items-center justify-between">
+    <div ref={ref} role="region" aria-label="Products that were not uploaded" className="mb-2 flex scroll-mt-6 flex-col gap-3 rounded-card bg-red-50 px-3 py-4 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <p className="type-15-bold text-red-500">
           {formatNumber(total)} {total === 1 ? "product was" : "products were"} not uploaded
         </p>
         {/* TODO(api): link to the real batch id once the batch is saved. */}
-        <Link href="/batches" className="type-13-bold text-teal-500 hover:text-teal-600">
+        <Link href="/batches" className="py-2 type-13-bold text-teal-500 hover:text-teal-600 sm:py-0">
           Open in Generated batches
         </Link>
       </div>
@@ -272,7 +273,7 @@ function FailedProducts({ ref }: { ref: Ref<HTMLDivElement> }) {
         const stillTooLong = tooLongCount(design.title, models, caseType) > 0;
         const longest = longestName(design.title, models, caseType).length;
         return (
-          <div key={`${f.designId}-${f.storeId}`} className="flex items-center gap-3.5 rounded-card bg-white p-3">
+          <div key={`${f.designId}-${f.storeId}`} className="flex flex-wrap items-center gap-3.5 rounded-card bg-white p-3 sm:flex-nowrap">
             <Tile src={design.src} className="size-12 shrink-0" />
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
               <input
@@ -296,7 +297,7 @@ function FailedProducts({ ref }: { ref: Ref<HTMLDivElement> }) {
               type="button"
               onClick={() => retryFailure(f.designId, f.storeId)}
               disabled={stillTooLong || f.retrying}
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-teal-500 bg-white px-4 type-14-bold text-teal-500 hover:bg-teal-50 disabled:cursor-not-allowed disabled:border-teal-500/40 disabled:text-teal-500/45 disabled:hover:bg-white"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full max-sm:w-full border-[1.5px] border-teal-500 bg-white px-4 type-14-bold text-teal-500 hover:bg-teal-50 disabled:cursor-not-allowed disabled:border-teal-500/40 disabled:text-teal-500/45 disabled:hover:bg-white"
             >
               <RetryIcon />
               {f.retrying ? "Uploading…" : "Upload again"}
@@ -313,7 +314,7 @@ function PublishTo({ onConnect }: { onConnect: () => void }) {
   // TODO(api): GET /stores — the stores connected in Channels.
   if (connectedStores.length === 0) {
     return (
-      <section className="flex flex-col gap-1 rounded-card border border-grey-200 bg-white p-6">
+      <section className="flex flex-col gap-1 rounded-card border border-grey-200 bg-white p-4 sm:p-6">
         <h2 className="type-card text-navy-900">Publish to</h2>
         <p className="type-14 text-grey-600">Connect a store first. Your designs and titles will be saved.</p>
         <Button variant="outline" onClick={onConnect} className="mt-1 w-full">
@@ -323,7 +324,7 @@ function PublishTo({ onConnect }: { onConnect: () => void }) {
     );
   }
   return (
-    <section className="flex flex-col gap-1 rounded-card border border-grey-200 bg-white p-6">
+    <section className="flex flex-col gap-1 rounded-card border border-grey-200 bg-white p-4 sm:p-6">
       <h2 className="type-card text-navy-900">Publish to</h2>
       <ul>
         {connectedStores.map((s) => (
@@ -362,7 +363,7 @@ function Summary({ tooLong, onShowFailures }: { tooLong: Design[]; onShowFailure
   ];
 
   return (
-    <section className="flex flex-col gap-3 rounded-card border border-grey-200 bg-white p-6">
+    <section className="flex flex-col gap-3 rounded-card border border-grey-200 bg-white p-4 sm:p-6">
       <h2 className="type-card text-navy-900">Summary</h2>
       {rows.map(([label, value]) => (
         <div key={label} className="flex justify-between gap-4">

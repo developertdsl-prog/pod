@@ -107,9 +107,9 @@ export function FixFailedProducts({
           );
         })}
       </ul>
-      <div className="flex items-center justify-between pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
         {more > 0 ? (
-          <button type="button" onClick={() => setExpanded((e) => !e)} className="type-14-bold text-teal-500 hover:text-teal-600">
+          <button type="button" onClick={() => setExpanded((e) => !e)} className="min-h-10 type-14-bold text-teal-500 hover:text-teal-600 xl:min-h-0">
             {expanded ? "Show less" : `+ ${more} more`}
           </button>
         ) : (

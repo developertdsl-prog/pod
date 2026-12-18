@@ -41,10 +41,11 @@ export function Pagination({
   const pageCount = Math.max(1, Math.ceil(total / pageSize));
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const to = Math.min(total, page * pageSize);
-  const btn = size === "lg" ? "size-9 type-14-bold" : "size-8 type-13-bold";
+  // 40 px touch targets below 1280 px; the Figma sizes from there up.
+  const btn = size === "lg" ? "size-10 xl:size-9 type-14-bold" : "size-10 xl:size-8 type-13-bold";
 
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
       <p className="type-14 text-grey-600">
         {total === 0 ? `Showing 0 ${noun}` : `Showing ${from} to ${to} of ${total} ${noun}`}
       </p>

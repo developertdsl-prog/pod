@@ -78,9 +78,9 @@ export function AiPanel({ openLinkModal = false }: { openLinkModal?: boolean }) 
 
   return (
     <>
-      <section aria-label="Generate with AI" className="flex flex-col gap-5 rounded-card border border-grey-200 bg-white p-6">
-        <div className="flex items-center justify-between gap-3">
-          <p className="flex items-center gap-2">
+      <section aria-label="Generate with AI" className="flex flex-col gap-5 rounded-card border border-grey-200 bg-white p-4 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <TokenIcon />
             <span className="type-15-semibold text-navy-900">AI tokens:</span>
             <span className="type-15-bold text-coral-500" aria-live="polite">
@@ -96,7 +96,7 @@ export function AiPanel({ openLinkModal = false }: { openLinkModal?: boolean }) 
           Describe your designs
         </label>
 
-        <div className="flex flex-col gap-3.5 rounded-card border-[1.5px] border-teal-500 px-4 py-3.5">
+        <div className="flex min-w-0 flex-col gap-3.5 rounded-card border-[1.5px] border-teal-500 px-3 py-3 sm:px-4 sm:py-3.5">
           <textarea
             id="ai-prompt"
             value={ai.prompt}
@@ -106,27 +106,27 @@ export function AiPanel({ openLinkModal = false }: { openLinkModal?: boolean }) 
             className="field-sizing-content min-h-[23px] w-full resize-none bg-transparent type-15-paragraph text-navy-900 outline-none placeholder:text-grey-400 focus-visible:outline-none"
           />
           {ai.link && (
-            <div className="flex items-center gap-2.5 self-start rounded-card border border-grey-200 bg-grey-100 py-1.5 pl-2 pr-3">
+            <div className="flex max-w-full items-center gap-2.5 self-start rounded-card border border-grey-200 bg-grey-100 py-1.5 pl-2 pr-3">
               {isImageUrl(ai.link) ? (
                 // eslint-disable-next-line @next/next/no-img-element -- any picture link the user pastes
-                <img src={ai.link} alt="" className="size-8 rounded-[4px] object-cover" />
+                <img src={ai.link} alt="" className="size-8 shrink-0 rounded-[4px] object-cover" />
               ) : (
-                <span className="size-8 rounded-[4px] bg-coral-500/35" aria-hidden="true" />
+                <span className="size-8 shrink-0 rounded-[4px] bg-coral-500/35" aria-hidden="true" />
               )}
-              <span className="max-w-[420px] truncate whitespace-pre type-13-semibold text-navy-900" title={ai.link}>
+              <span className="min-w-0 max-w-[420px] truncate whitespace-pre type-13-semibold text-navy-900" title={ai.link}>
                 {shortLink(ai.link)}
               </span>
               <button
                 type="button"
                 onClick={() => updateAi({ link: null })}
                 aria-label="Remove link"
-                className="type-13-bold text-grey-600 hover:text-navy-900"
+                className="-m-2 shrink-0 p-2 type-13-bold text-grey-600 hover:text-navy-900"
               >
                 ✕
               </button>
             </div>
           )}
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => setLinkOpen(true)}
@@ -194,8 +194,8 @@ export function AiPanel({ openLinkModal = false }: { openLinkModal?: boolean }) 
           </div>
         </div>
 
-        <div className="flex items-center gap-5">
-          <Button onClick={generate} disabled={!canGenerate}>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 max-sm:justify-center">
+          <Button onClick={generate} disabled={!canGenerate} className="max-sm:w-full max-sm:px-4! max-sm:whitespace-normal! max-sm:text-center">
             {isGenerating ? "Generating…" : label}
           </Button>
           {/* Designer's question in Figma: Claude writes text but doesn't draw pictures — name the image service here once it is chosen. */}
@@ -203,26 +203,26 @@ export function AiPanel({ openLinkModal = false }: { openLinkModal?: boolean }) 
         </div>
 
         {notEnough && !isGenerating && (
-          <div className="flex items-center gap-3 rounded-card bg-coral-50 px-[18px] py-3.5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-card bg-coral-50 px-4 py-3.5 sm:flex-nowrap sm:px-[18px]">
             <span aria-hidden="true" className="flex size-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-coral-500 text-[11px] font-extrabold leading-none text-coral-500">
               i
             </span>
-            <p className="flex-1 type-15 text-navy-900">
+            <p className="min-w-0 flex-1 type-15 text-navy-900">
               You need {formatNumber(count!)} tokens for {formatNumber(count!)} designs, you have {formatNumber(tokens)}. Buy more tokens or choose fewer designs.
             </p>
-            <Link href="/tokens" className="type-15-bold text-teal-500 hover:text-teal-600">
+            <Link href="/tokens" className="py-2 type-15-bold text-teal-500 hover:text-teal-600 max-sm:ml-[30px] sm:py-0">
               Buy tokens
             </Link>
           </div>
         )}
 
         {ai.status === "failed" && (
-          <div role="alert" className="flex items-center gap-3 rounded-card bg-red-50 px-[18px] py-3.5">
+          <div role="alert" className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-card bg-red-50 px-4 py-3.5 sm:flex-nowrap sm:px-[18px]">
             <InfoIcon className="shrink-0 text-red-500" />
-            <p className="flex-1 type-15 text-navy-900">
+            <p className="min-w-0 flex-1 type-15 text-navy-900">
               We couldn’t make your designs. Your {formatNumber(ai.refunded)} tokens are back on your balance.
             </p>
-            <button type="button" onClick={generate} disabled={!canGenerate} className="type-15-bold text-teal-500 hover:text-teal-600 disabled:opacity-45">
+            <button type="button" onClick={generate} disabled={!canGenerate} className="py-2 type-15-bold text-teal-500 hover:text-teal-600 disabled:opacity-45 max-sm:ml-7 sm:py-0">
               Try again
             </button>
           </div>
@@ -242,8 +242,8 @@ export function AiPanel({ openLinkModal = false }: { openLinkModal?: boolean }) 
               </div>
             </>
           ) : (
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <h2 className="type-card text-navy-900">
                   {formatNumber(ai.designs.length)} {ai.designs.length === 1 ? "design" : "designs"} generated
                 </h2>
@@ -255,14 +255,14 @@ export function AiPanel({ openLinkModal = false }: { openLinkModal?: boolean }) 
                   onChange={selectAllAi}
                   label={<span className="type-14-semibold">Select all</span>}
                 />
-                <button type="button" onClick={generate} disabled={!canGenerate} className="type-14-bold text-teal-500 hover:text-teal-600 disabled:opacity-45">
+                <button type="button" onClick={generate} disabled={!canGenerate} className="py-2.5 type-14-bold text-teal-500 hover:text-teal-600 disabled:opacity-45 sm:py-0">
                   Regenerate
                 </button>
               </div>
             </div>
           )}
 
-          <ul className="grid grid-cols-6 gap-4">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-6">
             {shown.map((d) => {
               const selected = !ai.deselected.includes(d.id);
               return (

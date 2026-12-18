@@ -14,6 +14,12 @@ import { Pagination } from "./pagination";
 
 const PAGE_SIZE = 18;
 
+/**
+ * Header buttons: side by side on the right from 1280 px; below that they go under the title,
+ * and on phones each wrapped button fills its line.
+ */
+export const HEADER_ACTIONS = "flex flex-wrap items-center gap-3 max-sm:[&>*]:grow sm:gap-4 xl:shrink-0";
+
 /** Figma: Checkbox look (20 × 20, teal when on), without its own input: the whole tile is the control. */
 function CheckMark({ checked }: { checked: boolean }) {
   return (
@@ -89,14 +95,14 @@ export function OpenBatch({ batch: initialBatch, designs: initialDesigns }: { ba
 
   return (
     <div className="flex flex-col gap-7">
-      <div className="flex items-center justify-between gap-6">
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
         <div className="flex min-w-0 flex-col gap-1">
           <Link href="/designs" className="flex w-fit items-center gap-1.5 type-14-bold text-teal-500 hover:text-teal-600">
             <ArrowLeftIcon size={16} />
             My designs
           </Link>
           <h1 className="flex items-center type-page text-navy-900">
-            <EditableTitle value={batch.name} onSave={rename} label="Change the batch name" maxLength={60} className="flex items-center gap-2.5 hover:text-teal-600" inputClassName="-ml-[13.5px] w-[420px] px-3 py-0 type-page">
+            <EditableTitle value={batch.name} onSave={rename} label="Change the batch name" maxLength={60} className="flex items-center gap-2.5 hover:text-teal-600" inputClassName="-ml-[13.5px] w-[420px] max-w-[calc(100%+13.5px)] px-3 py-0 type-page">
               <EditIcon size={18} className="text-teal-500" />
             </EditableTitle>
           </h1>
@@ -104,7 +110,7 @@ export function OpenBatch({ batch: initialBatch, designs: initialDesigns }: { ba
             {designs.length} designs, {created}
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-4">
+        <div className={HEADER_ACTIONS}>
           <Button variant="outline" href={`/create?mode=upload&batch=${batch.id}`}>
             Add designs
           </Button>
@@ -115,12 +121,12 @@ export function OpenBatch({ batch: initialBatch, designs: initialDesigns }: { ba
       </div>
 
       {batch.source === "ai" && batch.prompt && (
-        <div className="flex items-center justify-between gap-6 rounded-card bg-grey-100 px-5 py-4">
+        <div className="flex flex-col items-start gap-2 rounded-card bg-grey-100 px-5 py-4 md:flex-row md:items-center md:justify-between md:gap-6">
           <div className="flex flex-col gap-1">
             <p className="type-13-semibold text-grey-600">Description used for AI</p>
             <p className="type-15 text-navy-900">{batch.prompt}</p>
           </div>
-          <Link href={`/create?mode=ai&prompt=${encodeURIComponent(batch.prompt)}`} className="shrink-0 type-14-bold text-teal-500 hover:text-teal-600">
+          <Link href={`/create?mode=ai&prompt=${encodeURIComponent(batch.prompt)}`} className="flex min-h-10 shrink-0 items-center type-14-bold text-teal-500 hover:text-teal-600 md:min-h-0">
             Generate more like this
           </Link>
         </div>
@@ -141,34 +147,34 @@ export function OpenBatch({ batch: initialBatch, designs: initialDesigns }: { ba
         />
       ) : (
         <>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-x-6">
             <button
               type="button"
               onClick={() => setSelected(count > 0 ? new Set() : new Set(shown.map((d) => d.id)))}
               aria-label={count > 0 ? "Clear selection" : "Select designs on this page"}
-              className="flex items-center gap-2.5"
+              className="flex min-h-10 items-center gap-2.5 xl:min-h-0"
             >
               <CheckMark checked={count > 0} />
               <span className="type-15-semibold text-navy-900">{count} selected</span>
             </button>
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-5 sm:gap-6">
               <button
                 type="button"
                 onClick={() => setSelected(allSelected ? new Set() : new Set(designs.map((d) => d.id)))}
-                className="type-14-bold text-teal-500 hover:text-teal-600"
+                className="min-h-10 type-14-bold text-teal-500 hover:text-teal-600 xl:min-h-0"
               >
                 {allSelected ? "Clear selection" : `Select all ${designs.length}`}
               </button>
-              <button type="button" disabled={count === 0} onClick={download} className="type-14-bold text-teal-500 hover:text-teal-600 disabled:opacity-45">
+              <button type="button" disabled={count === 0} onClick={download} className="min-h-10 type-14-bold text-teal-500 hover:text-teal-600 disabled:opacity-45 xl:min-h-0">
                 Download
               </button>
-              <button type="button" disabled={count === 0} onClick={() => setConfirmDelete(true)} className="type-14-bold text-red-500 hover:opacity-80 disabled:opacity-45">
+              <button type="button" disabled={count === 0} onClick={() => setConfirmDelete(true)} className="min-h-10 type-14-bold text-red-500 hover:opacity-80 disabled:opacity-45 xl:min-h-0">
                 Delete
               </button>
             </div>
           </div>
 
-          <ul className="grid grid-cols-6 gap-x-4 gap-y-5">
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-5 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
             {shown.map((d) => {
               const on = selected.has(d.id);
               return (

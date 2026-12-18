@@ -14,7 +14,7 @@ export function DesignBatchCard({ batch, onRename, onDelete }: { batch: DesignBa
     <article className="flex flex-col gap-3.5 rounded-card border border-grey-200 bg-white p-3 transition-colors hover:border-teal-500">
       <Link href={href} tabIndex={-1} aria-hidden="true" className="grid grid-cols-2 gap-2">
         {demoImages(batch.name, 4).map((src, i) => (
-          <DesignTile key={i} src={src} className="h-[100px] w-full" />
+          <DesignTile key={i} src={src} className="w-full xl:h-[100px]" />
         ))}
       </Link>
       <div className="flex flex-col gap-2">
@@ -30,12 +30,12 @@ export function DesignBatchCard({ batch, onRename, onDelete }: { batch: DesignBa
             ]}
           />
         </div>
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <Label tone={batch.source === "ai" ? "coral" : "teal"}>{sourceLabel(batch.source)}</Label>
           <span className="type-13-semibold text-grey-600">{batch.count} designs</span>
         </div>
       </div>
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         <Link href={`/create/products?batch=${batch.id}`} className="type-14-bold text-teal-500 hover:text-teal-600">
           Use in new batch
         </Link>

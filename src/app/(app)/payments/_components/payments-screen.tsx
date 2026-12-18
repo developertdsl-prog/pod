@@ -14,6 +14,9 @@ import { PAYMENTS_PER_PAGE, paymentCard, payments as allPayments, type Payment, 
 import { Pagination } from "../../orders/_components/pagination";
 import { ChangeCardModal } from "./change-card-modal";
 
+/** Balance and card boxes. On phones the button drops under the text when it doesn't fit. */
+const SUMMARY_CARD = "flex flex-wrap items-center justify-between gap-4 rounded-card bg-grey-100 px-5 py-5 sm:px-7 xl:flex-nowrap xl:py-[26px]";
+
 type Account = { tokens: number; card: PaymentCard | null; payments: Payment[] };
 
 const DEFAULT_ACCOUNT: Account = { tokens: user.tokens, card: paymentCard, payments: allPayments };
@@ -35,8 +38,8 @@ export function PaymentsScreen({ account = DEFAULT_ACCOUNT }: { account?: Accoun
     <div className="flex flex-col gap-7">
       <PageHeader title="Payments" subtitle="Your tokens, card and payment history" />
 
-      <div className="grid grid-cols-2 gap-6">
-        <div className="flex items-center justify-between gap-4 rounded-card bg-grey-100 px-7 py-[26px]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2 xl:gap-6">
+        <div className={SUMMARY_CARD}>
           <div className="flex flex-col gap-1">
             <p className="type-15-semibold text-grey-600">AI tokens</p>
             <p className="type-number-big text-coral-500">{formatNumber(account.tokens)}</p>
@@ -45,7 +48,7 @@ export function PaymentsScreen({ account = DEFAULT_ACCOUNT }: { account?: Accoun
           <Button href="/tokens">Buy tokens</Button>
         </div>
 
-        <div className="flex items-center justify-between gap-4 rounded-card bg-grey-100 px-7 py-[26px]">
+        <div className={SUMMARY_CARD}>
           <div className="flex flex-col gap-1">
             <p className="type-15-semibold text-grey-600">Payment card</p>
             <p className="type-empty text-navy-900">{card ? `${card.brand} •••• ${card.last4}` : "No card yet"}</p>
@@ -104,7 +107,7 @@ function PaymentHistory({ payments }: { payments: Payment[] }) {
 
   return (
     <>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="type-section text-navy-900">Payment history</h2>
         <SearchField
           placeholder="Search payments"
@@ -117,7 +120,39 @@ function PaymentHistory({ payments }: { payments: Payment[] }) {
         />
       </div>
 
-      <div className="overflow-hidden rounded-card border border-grey-200">
+      {/* Below 1280 px: one card per payment instead of the 6-column table. */}
+      <ul aria-label="Payment history" className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:hidden">
+        {rows.map((p) => (
+          <li key={p.id} className="flex flex-col gap-2 rounded-card border border-grey-200 bg-white p-4">
+            <div className="flex items-center justify-between gap-3">
+              <span className="type-14-bold text-navy-900">{formatNumber(p.tokens)} tokens</span>
+              <span className="type-15-bold text-navy-900">{formatMoney(p.amount)}</span>
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <span className="min-w-0 type-13 text-grey-600">
+                {p.date} · {paymentCard.brand} •••• {paymentCard.last4}
+              </span>
+              <Label tone={p.status === "Paid" ? "green" : "red"}>{p.status}</Label>
+            </div>
+            {p.status === "Paid" && (
+              <button
+                type="button"
+                onClick={() => downloadInvoice(p)}
+                className="-mb-2 flex h-10 w-fit items-center type-14-bold text-teal-500 hover:text-teal-600"
+              >
+                Download invoice
+              </button>
+            )}
+          </li>
+        ))}
+        {rows.length === 0 && (
+          <li className="rounded-card border border-grey-200 px-5 py-10 text-center type-15 text-grey-600 md:col-span-2">
+            No payments found for “{query.trim()}”.
+          </li>
+        )}
+      </ul>
+
+      <div className="hidden overflow-x-auto rounded-card border border-grey-200 xl:block">
         <table className="w-full table-fixed border-collapse text-left">
           <colgroup>
             <col className="w-[206px]" />

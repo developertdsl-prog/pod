@@ -73,7 +73,7 @@ export function DesignsStep({ mode, scenario }: { mode?: Source; scenario?: Scen
       title="1. Choose your designs"
       subtitle="Upload your own files, generate them with AI or pick one of our ready-made batches"
     >
-      <div role="group" aria-label="Where the designs come from" className="grid grid-cols-3 items-start gap-6">
+      <div role="group" aria-label="Where the designs come from" className="grid grid-cols-3 items-stretch gap-2.5 sm:items-start sm:gap-4 lg:gap-6">
         {OPTIONS.map((o) => (
           <OptionCard
             key={o.value}
@@ -81,6 +81,7 @@ export function DesignsStep({ mode, scenario }: { mode?: Source; scenario?: Scen
             label={o.label}
             selected={source === o.value}
             onClick={() => choose(o.value)}
+            className="max-sm:gap-2! max-sm:px-1.5! max-sm:pb-4! max-sm:pt-5! max-sm:[&>span]:text-[14px] max-sm:[&>span]:leading-[19px]"
           />
         ))}
       </div>

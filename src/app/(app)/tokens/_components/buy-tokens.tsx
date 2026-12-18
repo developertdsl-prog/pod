@@ -51,7 +51,7 @@ export function BuyTokens({ initialStep = "choose" }: { initialStep?: Step }) {
 
   if (step === "success") {
     return (
-      <Window width={520} className="items-center gap-5 px-10 py-12 text-center">
+      <Window width={520} className="items-center gap-5 px-6 py-10 text-center sm:px-10 sm:py-12">
         <span className="flex size-[72px] items-center justify-center rounded-full bg-green-50">
           <CheckIcon size={32} className="text-green-500" />
         </span>
@@ -66,7 +66,7 @@ export function BuyTokens({ initialStep = "choose" }: { initialStep?: Step }) {
 
   if (step === "failed") {
     return (
-      <Window width={520} className="items-center gap-5 p-10 text-center">
+      <Window width={520} className="items-center gap-5 p-6 text-center sm:p-10">
         <span className="flex size-[72px] items-center justify-center rounded-full bg-red-50">
           <InfoIcon size={34} className="text-red-500" />
         </span>
@@ -74,7 +74,7 @@ export function BuyTokens({ initialStep = "choose" }: { initialStep?: Step }) {
         <p className="max-w-[420px] type-15 text-grey-600">
           No money was taken from your card. Check the card details or try another card.
         </p>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <Button variant="outline" onClick={() => setCardModal(true)}>
             Change card
           </Button>
@@ -93,13 +93,13 @@ export function BuyTokens({ initialStep = "choose" }: { initialStep?: Step }) {
   }
 
   return (
-    <Window width={600} className="gap-6 p-10">
+    <Window width={600} className="gap-6 p-6 sm:p-10">
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <h1 className="type-page text-navy-900">Buy AI tokens</h1>
           <p className="type-15 text-grey-600">1 token = 1 design</p>
         </div>
-        <button type="button" onClick={close} aria-label="Close" className="-mr-1 px-1 text-[20px] leading-[27px] text-grey-600 hover:text-navy-900">
+        <button type="button" onClick={close} aria-label="Close" className="relative -mr-1 px-1 text-[20px] leading-[27px] text-grey-600 after:absolute after:-inset-2 after:content-[''] hover:text-navy-900">
           ✕
         </button>
       </div>
@@ -118,8 +118,8 @@ export function BuyTokens({ initialStep = "choose" }: { initialStep?: Step }) {
             <label
               key={p.tokens}
               className={cn(
-                "flex cursor-pointer items-center gap-4 rounded-card px-5 py-[18px] transition-colors",
-                on ? "border-[1.5px] border-teal-500 bg-teal-50 px-[19.5px] py-[17.5px]" : "border border-grey-200 bg-white hover:border-teal-500",
+                "flex cursor-pointer items-center gap-3 rounded-card py-[18px] transition-colors sm:gap-4",
+                on ? "border-[1.5px] border-teal-500 bg-teal-50 px-[15.5px] sm:px-[19.5px]" : "border border-grey-200 bg-white px-4 hover:border-teal-500 sm:px-5",
               )}
             >
               <input
@@ -160,8 +160,8 @@ export function BuyTokens({ initialStep = "choose" }: { initialStep?: Step }) {
 /** The pop-up box from Figma, shown in the page so /tokens can be opened directly. */
 function Window({ width, className, children }: { width: number; className?: string; children: ReactNode }) {
   return (
-    <div className="flex justify-center pt-6">
-      <section style={{ width }} className={cn("flex flex-col rounded-popup bg-white shadow-popup", className)}>
+    <div className="flex justify-center pt-2 sm:pt-6">
+      <section style={{ maxWidth: width }} className={cn("flex w-full flex-col rounded-popup bg-white shadow-popup", className)}>
         {children}
       </section>
     </div>

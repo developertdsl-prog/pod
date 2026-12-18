@@ -10,8 +10,8 @@ export function BatchesPanel() {
   const { pickedBatchId, setPickedBatchId } = useCreateBatch();
   // TODO(api): GET /design-batches — the ready-made batches with their first four pictures.
   return (
-    <section aria-label="Our design batches" className="rounded-card bg-grey-100 p-6">
-      <div className="grid grid-cols-4 gap-6">
+    <section aria-label="Our design batches" className="rounded-card bg-grey-100 p-3 sm:p-6">
+      <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
         {readyBatches.map((b) => (
           <BatchCard
             key={b.id}

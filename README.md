@@ -65,14 +65,16 @@ src/
     not-found.tsx      Page not found
   components/
     icons.tsx          All Figma icons as React components (exported from the .fig file)
-    layout/            Header (notifications, account menu), Sidebar, Footer, PageHeader
+    layout/            AppShell, Header (notifications, account menu), Sidebar, MobileNav drawer, Footer, PageHeader
     ui/                Button, Input, Chip, Checkbox, Label, StatusBadge, Modal, Toast, cards, Stepper
   lib/
     data.ts            Shared mock data (user, stores, orders, batches, notifications)
     mock/              Page-specific mock data
+    demo-images.ts     Picks a demo picture for each design title (delete when the API returns real pictures)
 public/
   brand/               Brandshipper logos (SVG)
   images/              Login background, parallax hand, footer pattern
+  demo/designs/        16 demo design pictures used by the mock data
 ```
 
 ## Design system
@@ -86,6 +88,18 @@ The tokens match the Figma variables and styles exactly, and Tailwind's default 
 - **Font:** Nunito Sans via `next/font`
 
 Behaviour rules from the Figma documentation, such as toasts for 3 seconds at the top right, pop-ups that close with Esc, errors under the field that keep the typed text, and a 2 px teal focus outline for keyboard users, are built into the shared components.
+
+## Screen sizes
+
+Figma has only the desktop layout (1440 px), and at 1280 px and wider the app matches it. On smaller screens the layout adapts, though Figma has no designs for these sizes:
+
+- **Below 1024 px:** the left menu moves into a drawer that opens from the ☰ button in the header.
+- **Tablets and phones:** content is full width, grids drop to 2–3 columns, and long tables become stacked rows or scroll sideways.
+- **Phones:** the header shows icons only, dropdowns and pop-ups fill the screen width, and the login hand is hidden.
+
+## Demo pictures
+
+The mock data shows demo artwork from `public/demo/designs/`. `src/lib/demo-images.ts` chooses the picture that fits each title, for example "Cool pug in sunglasses" gets the pug. When the API returns real picture URLs, pass them as `src` and delete `demo-images.ts` and `public/demo/`.
 
 ## Open questions from the designer
 

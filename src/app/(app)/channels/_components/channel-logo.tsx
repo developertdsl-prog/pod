@@ -8,7 +8,7 @@ export function ChannelLogo({ channel }: { channel: StoreChannel }) {
     <span
       aria-hidden="true"
       className={cn(
-        "flex size-16 shrink-0 items-center justify-center rounded-popup text-[22px] font-extrabold leading-[30px]",
+        "flex size-12 shrink-0 items-center justify-center rounded-popup text-[18px] font-extrabold leading-[30px] sm:size-16 sm:text-[22px]",
         channel === "Shopify" ? "bg-shopify-50 text-shopify-700" : "bg-coral-50 text-coral-500",
       )}
     >

@@ -63,7 +63,7 @@ export function ProductsStep({ scenario }: { scenario?: Scenario }) {
       title="2. Choose products"
       subtitle={`Your ${formatNumber(designs.length)} ${designs.length === 1 ? "design" : "designs"} will be placed on every phone model you select`}
     >
-      <section className="flex gap-12 rounded-card border border-grey-200 bg-white p-6">
+      <section className="flex flex-col gap-5 rounded-card border border-grey-200 bg-white p-4 sm:flex-row sm:gap-12 sm:p-6">
         <div className="flex flex-col gap-2.5">
           <p className="type-14-bold text-navy-900">Product</p>
           <p className="flex items-center gap-3">
@@ -80,31 +80,31 @@ export function ProductsStep({ scenario }: { scenario?: Scenario }) {
       </section>
 
       {selected.length > 0 && design && (
-        <section className="flex flex-col gap-4 rounded-card border border-grey-200 bg-white p-6">
-          <div className="flex items-center justify-between gap-6">
+        <section className="flex min-w-0 flex-col gap-4 rounded-card border border-grey-200 bg-white p-4 sm:p-6">
+          <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
             <div className="flex flex-col gap-1">
               <h2 className="type-card text-navy-900">How your products will look</h2>
               <p className="type-14 text-grey-600">First design on the selected models. Click a model to see it bigger.</p>
             </div>
-            <p className="flex items-center gap-2 type-14 text-grey-600">
+            <p className="flex min-w-0 items-center gap-2 type-14 text-grey-600">
               Design:
               <button
                 type="button"
                 onClick={() => setDesignIndex((i) => (i + 1) % designs.length)}
                 title={designs.length > 1 ? "Show the next design" : undefined}
-                className="max-w-[280px] truncate type-14-bold text-teal-500 hover:text-teal-600"
+                className="min-w-0 max-w-[280px] truncate py-2.5 type-14-bold text-teal-500 hover:text-teal-600 md:py-0"
               >
                 {design.title}
               </button>
             </p>
           </div>
-          <ul className={cn("flex gap-4", showAllModels && "flex-wrap")}>
+          <ul className={cn("-mx-4 -my-1 flex gap-3 overflow-x-auto px-4 py-1 sm:-mx-6 sm:gap-4 sm:px-6", showAllModels && "sm:flex-wrap")}>
             {previewModels.map((m) => (
-              <li key={m}>
+              <li key={m} className="shrink-0">
                 <button
                   type="button"
                   onClick={() => setBigModel(m)}
-                  className="flex w-[141px] flex-col items-center gap-2.5 rounded-card transition-transform hover:-translate-y-0.5"
+                  className="flex w-[128px] flex-col items-center gap-2.5 rounded-card transition-transform hover:-translate-y-0.5 sm:w-[141px]"
                   aria-label={`See ${productName(design.title, m, caseType)} bigger`}
                 >
                   <PhoneCase src={design.src} />
@@ -113,7 +113,7 @@ export function ProductsStep({ scenario }: { scenario?: Scenario }) {
               </li>
             ))}
             {moreModels > 0 && (
-              <li className="flex h-[200px] w-20 items-center justify-center">
+              <li className="flex h-[200px] w-20 shrink-0 items-center justify-center">
                 <button type="button" onClick={() => setShowAllModels(true)} className="type-14-bold text-teal-500 hover:text-teal-600">
                   +{moreModels} more
                 </button>
@@ -123,9 +123,9 @@ export function ProductsStep({ scenario }: { scenario?: Scenario }) {
         </section>
       )}
 
-      <section className="flex flex-col gap-5 rounded-card border border-grey-200 bg-white p-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <section className="flex flex-col gap-5 rounded-card border border-grey-200 bg-white p-4 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h2 className="type-card text-navy-900">Variations (phone models)</h2>
             <Label tone="teal">{selected.length} selected</Label>
           </div>
@@ -135,7 +135,7 @@ export function ProductsStep({ scenario }: { scenario?: Scenario }) {
             label={<span className="type-14-semibold">Select all models</span>}
           />
         </div>
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6">
           {phoneBrands.map((brand) => {
             const brandAll = brand.models.every((m) => models.includes(m));
             return (
@@ -147,7 +147,7 @@ export function ProductsStep({ scenario }: { scenario?: Scenario }) {
                     onClick={() =>
                       setSelected(brandAll ? models.filter((m) => !brand.models.includes(m)) : [...models, ...brand.models])
                     }
-                    className="type-13-bold text-teal-500 hover:text-teal-600"
+                    className="-my-3 py-3 type-13-bold text-teal-500 hover:text-teal-600"
                   >
                     {brandAll ? "Clear" : "Select all"}
                   </button>
@@ -171,8 +171,8 @@ export function ProductsStep({ scenario }: { scenario?: Scenario }) {
       </section>
 
       {selected.length > 0 ? (
-        <section className="flex items-center justify-between gap-4 rounded-card bg-teal-50 px-7 py-5" aria-live="polite">
-          <p className="flex items-center gap-3">
+        <section className="flex flex-col items-start gap-x-4 gap-y-1 rounded-card bg-teal-50 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-5" aria-live="polite">
+          <p className="flex flex-wrap items-center gap-x-3">
             <span className="text-[18px] font-semibold leading-[25px] text-navy-900">
               {formatNumber(designs.length)} {designs.length === 1 ? "design" : "designs"}&nbsp;&nbsp;×&nbsp;&nbsp;{selected.length}{" "}
               {selected.length === 1 ? "phone model" : "phone models"}&nbsp;&nbsp;=
@@ -182,7 +182,7 @@ export function ProductsStep({ scenario }: { scenario?: Scenario }) {
           <span className="type-15-semibold text-grey-600">{caseType}</span>
         </section>
       ) : (
-        <section role="status" className="flex items-center justify-between gap-4 rounded-card bg-coral-50 px-7 py-5">
+        <section role="status" className="flex flex-col items-start gap-x-4 gap-y-1 rounded-card bg-coral-50 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-5">
           <p className="text-[18px] font-semibold leading-[25px] text-navy-900">Choose at least one phone model to continue</p>
           <span className="type-15-semibold text-grey-600">{caseType}</span>
         </section>

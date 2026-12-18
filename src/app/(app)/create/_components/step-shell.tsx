@@ -10,12 +10,12 @@ import { useCreateBatch, type Scenario } from "./create-batch-context";
 /** Stepper, centered heading and the page body of one Create batch step. */
 export function StepShell({ step, icon, title, subtitle, children }: { step: 1 | 2 | 3; icon: ReactNode; title: string; subtitle: ReactNode; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6 md:gap-8">
       <CreateBatchStepper current={step} />
       <div className="flex flex-col items-center gap-1.5 text-center">
         <div className="flex items-center gap-3">
-          {icon}
-          <h1 className="type-page text-navy-900">{title}</h1>
+          <span className="flex shrink-0">{icon}</span>
+          <h1 className="type-page text-navy-900 max-sm:text-[22px] max-sm:leading-[30px]">{title}</h1>
         </div>
         <p className="type-15 text-grey-600">{subtitle}</p>
       </div>
@@ -24,26 +24,27 @@ export function StepShell({ step, icon, title, subtitle, children }: { step: 1 |
   );
 }
 
-/** Figma: Actions. Back on the left, the main button on the right, a grey line on top. */
+/** Figma: Actions. Back on the left, the main button on the right, a grey line on top. On phones both are full width, the main button on top. */
 export function StepActions({ backHref, next }: { backHref?: string; next?: { label: string; href: string; disabled?: boolean } }) {
+  const full = "max-sm:w-full";
   return (
-    <div className="flex items-center justify-between border-t border-grey-200 py-6">
+    <div className="flex flex-col-reverse gap-3 border-t border-grey-200 py-6 sm:flex-row sm:items-center sm:justify-between">
       {backHref ? (
-        <Button variant="outline" href={backHref} iconLeft={<ArrowLeftIcon />}>
+        <Button variant="outline" href={backHref} iconLeft={<ArrowLeftIcon />} className={full}>
           Back
         </Button>
       ) : (
-        <Button variant="outline" disabled iconLeft={<ArrowLeftIcon />}>
+        <Button variant="outline" disabled iconLeft={<ArrowLeftIcon />} className="max-sm:hidden">
           Back
         </Button>
       )}
       {next &&
         (next.disabled ? (
-          <Button disabled iconRight={<ArrowRightIcon />}>
+          <Button disabled iconRight={<ArrowRightIcon />} className={full}>
             {next.label}
           </Button>
         ) : (
-          <Button href={next.href} iconRight={<ArrowRightIcon />}>
+          <Button href={next.href} iconRight={<ArrowRightIcon />} className={full}>
             {next.label}
           </Button>
         ))}

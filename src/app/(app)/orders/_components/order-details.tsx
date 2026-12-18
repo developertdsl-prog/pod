@@ -12,7 +12,7 @@ import { demoImage } from "@/lib/demo-images";
 
 function BackLink() {
   return (
-    <Link href="/orders" className="flex w-fit items-center gap-1.5 type-14-bold text-teal-500 hover:text-teal-600">
+    <Link href="/orders" className="relative flex w-fit items-center gap-1.5 type-14-bold text-teal-500 after:absolute after:-inset-x-2 after:-inset-y-2.5 after:content-[''] hover:text-teal-600">
       <ArrowLeftIcon size={16} />
       Orders
     </Link>
@@ -24,18 +24,18 @@ export function OrderDetailsSkeleton() {
   const block = "animate-pulse rounded-card bg-grey-100";
   return (
     <div className="flex flex-col gap-7" aria-busy="true">
-      <div className="flex items-center justify-between gap-6">
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div className="flex flex-col gap-1">
           <BackLink />
-          <div className={cn(block, "h-[35px] w-[280px]")} />
+          <div className={cn(block, "h-[35px] w-[240px] sm:w-[280px]")} />
           <div className={cn(block, "h-5 w-[220px]")} />
         </div>
         <div className={cn(block, "h-[51px] w-[155px] rounded-full")} />
       </div>
       <div className={cn(block, "h-[90px]")} />
-      <div className="flex gap-6">
-        <div className={cn(block, "h-[301px] w-[708px]")} />
-        <div className={cn(block, "h-[301px] flex-1")} />
+      <div className="flex flex-col gap-6 xl:flex-row">
+        <div className={cn(block, "h-[301px] w-full xl:w-[708px]")} />
+        <div className={cn(block, "h-[301px] xl:flex-1")} />
       </div>
     </div>
   );
@@ -55,10 +55,10 @@ export async function OrderDetails({ params }: { params: Promise<{ id: string }>
 
   return (
     <div className="flex flex-col gap-7">
-      <div className="flex items-center justify-between gap-6">
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div className="flex flex-col gap-1">
           <BackLink />
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h1 className="type-page text-navy-900">Order #{order.id}</h1>
             <StatusBadge status={order.status} />
           </div>
@@ -71,18 +71,21 @@ export async function OrderDetails({ params }: { params: Promise<{ id: string }>
         </Button>
       </div>
 
-      <ol aria-label="Order progress" className="flex justify-between rounded-card border border-grey-200 px-7 py-6">
+      <ol
+        aria-label="Order progress"
+        className="grid grid-cols-1 gap-4 rounded-card border border-grey-200 px-5 py-5 sm:grid-cols-2 md:flex md:justify-between xl:px-7 xl:py-6"
+      >
         {order.timeline.map((step) => (
           <ProgressStep key={step.label} step={step} />
         ))}
       </ol>
 
-      <div className="flex items-start gap-6">
-        <div className="flex w-[708px] shrink-0 flex-col gap-6">
-          <section className="flex flex-col gap-3.5 rounded-card border border-grey-200 bg-white p-6">
+      <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+        <div className="flex w-full flex-col gap-6 xl:w-[708px] xl:shrink-0">
+          <section className="flex flex-col gap-3.5 rounded-card border border-grey-200 bg-white p-5 sm:p-6">
             <h2 className="type-card text-navy-900">Products</h2>
-            <div className="flex items-center gap-4">
-              <DesignTile size={88} src={demoImage(order.product)} />
+            <div className="flex items-center gap-3 sm:gap-4">
+              <DesignTile size={88} src={demoImage(order.product)} className="max-sm:size-16!" />
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <p className="type-item text-navy-900">{order.product}</p>
                 <p className="type-14 text-grey-600">{order.model}</p>
@@ -90,7 +93,7 @@ export async function OrderDetails({ params }: { params: Promise<{ id: string }>
                   From batch {order.batch.name}
                 </Link>
               </div>
-              <p className="type-15-semibold text-navy-900">
+              <p className="shrink-0 type-15-semibold text-navy-900">
                 {order.quantity} × {formatMoney(order.unitPrice)}
               </p>
             </div>
@@ -103,16 +106,17 @@ export async function OrderDetails({ params }: { params: Promise<{ id: string }>
             </div>
           </section>
 
-          <div className="flex items-center gap-2.5 rounded-card bg-teal-50 px-5 py-4">
+          <div className="flex items-center gap-2.5 rounded-card bg-teal-50 px-4 py-4 sm:px-5">
             <InfoIcon className="shrink-0 text-teal-500" />
             <p className="type-15 text-navy-900">Orders go to print automatically. You don’t need to do anything.</p>
           </div>
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-6">
+        {/* Below 1280 px the side cards go under the products, two per row from 640 px. */}
+        <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:flex xl:flex-1 xl:flex-col">
           <SideCard title="Customer">
             <p className="type-15-semibold text-navy-900">{order.customer}</p>
-            <a href={`mailto:${order.email}`} className="w-fit type-15 text-grey-600 hover:text-teal-500">
+            <a href={`mailto:${order.email}`} className="w-fit break-all type-15 text-grey-600 hover:text-teal-500">
               {order.email}
             </a>
           </SideCard>
@@ -125,7 +129,7 @@ export async function OrderDetails({ params }: { params: Promise<{ id: string }>
               ))}
             </address>
           </SideCard>
-          <SideCard title="Tracking">
+          <SideCard title="Tracking" className="sm:col-span-2 xl:col-span-1">
             {order.tracking ? (
               <>
                 <p className="type-15-semibold text-navy-900">{order.tracking}</p>
@@ -172,9 +176,9 @@ function Row({ label, value }: { label: string; value: string }) {
   );
 }
 
-function SideCard({ title, children }: { title: string; children: ReactNode }) {
+function SideCard({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-3.5 rounded-card border border-grey-200 bg-white p-6">
+    <section className={cn("flex flex-col gap-3.5 rounded-card border border-grey-200 bg-white p-5 sm:p-6", className)}>
       <h2 className="type-card text-navy-900">{title}</h2>
       {children}
     </section>

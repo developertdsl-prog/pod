@@ -24,6 +24,9 @@ const FILTERS: Array<{ value: Filter; label: string }> = [
   { value: "Delivered", label: "Delivered" },
 ];
 
+/** On phones a stat card is one short row: title on the left, number on the right. */
+const STAT_ROW = "max-sm:flex-row max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-5 max-sm:py-4";
+
 const header = (
   <PageHeader title="Orders" subtitle="Orders from your Shopify and eBay stores" />
 );
@@ -84,13 +87,14 @@ function OrdersList({ orders }: { orders: Order[] }) {
     <div className="flex flex-col gap-7">
       {header}
 
-      <div className="grid grid-cols-3 gap-6">
-        <StatCard title="New orders" value={orderStats.newOrders} valueClassName="text-coral-500" />
-        <StatCard title="In production" value={orderStats.inProduction} valueClassName="text-teal-500" />
-        <StatCard title="Shipped this week" value={orderStats.shippedThisWeek} />
+      {/* Phones: one compact row per stat (title left, number right). */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 xl:gap-6">
+        <StatCard title="New orders" value={orderStats.newOrders} valueClassName="text-coral-500" className={STAT_ROW} />
+        <StatCard title="In production" value={orderStats.inProduction} valueClassName="text-teal-500" className={STAT_ROW} />
+        <StatCard title="Shipped this week" value={orderStats.shippedThisWeek} className={STAT_ROW} />
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <SearchField
           placeholder="Search by order or customer"
           aria-label="Search by order or customer"
@@ -100,18 +104,58 @@ function OrdersList({ orders }: { orders: Order[] }) {
             setPage(1);
           }}
         />
-        <ChipGroup
-          label="Filter by status"
-          options={FILTERS}
-          value={filter}
-          onChange={(v) => {
-            setFilter(v);
-            setPage(1);
-          }}
-        />
+        {/* Phones: the chips scroll sideways in one row instead of wrapping. */}
+        <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:overflow-visible sm:px-0">
+          <ChipGroup
+            label="Filter by status"
+            options={FILTERS}
+            value={filter}
+            className="w-max sm:w-auto"
+            onChange={(v) => {
+              setFilter(v);
+              setPage(1);
+            }}
+          />
+        </div>
       </div>
 
-      <div className="overflow-hidden rounded-card border border-grey-200">
+      {/* Below 1280 px: one card per order instead of the 7-column table. */}
+      <ul aria-label="Orders" className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:hidden">
+        {rows.map((o) => (
+          <li key={o.id}>
+            <Link
+              href={`/orders/${o.id}`}
+              className="flex h-full flex-col gap-3 rounded-card border border-grey-200 bg-white p-4 transition-colors hover:border-teal-500"
+            >
+              <span className="flex items-center justify-between gap-3">
+                <span className="type-14-bold text-teal-500">#{o.id}</span>
+                <StatusBadge status={o.status} />
+              </span>
+              <span className="flex items-center gap-3">
+                <DesignTile size={44} src={demoImage(o.product)} />
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="truncate type-14-bold text-navy-900">{o.product}</span>
+                  <span className="truncate type-12 text-grey-600">{o.model}</span>
+                </span>
+                <span className="shrink-0 type-15-bold text-navy-900">{formatMoney(o.total)}</span>
+              </span>
+              <span className="flex items-center justify-between gap-3 type-13 text-grey-600">
+                <span className="min-w-0 truncate">
+                  {o.customer} · {o.store}
+                </span>
+                <span className="shrink-0">{o.date}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+        {rows.length === 0 && (
+          <li className="rounded-card border border-grey-200 px-5 py-10 text-center type-15 text-grey-600 md:col-span-2">
+            No orders found{query.trim() ? ` for “${query.trim()}”` : ""}. Try another order number or customer name.
+          </li>
+        )}
+      </ul>
+
+      <div className="hidden overflow-x-auto rounded-card border border-grey-200 xl:block">
         <table className="w-full table-fixed border-collapse text-left">
           <colgroup>
             <col className="w-[126px]" />

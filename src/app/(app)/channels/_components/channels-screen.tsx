@@ -14,11 +14,7 @@ import { channelInfo, channelStores, type ChannelStore } from "@/lib/mock/accoun
 import { ChannelLogo } from "./channel-logo";
 import { AddStoreModal, ConnectEbayModal, ConnectShopifyModal, DisconnectModal } from "./channel-modals";
 
-type Dialog =
-  | { kind: "none" }
-  | { kind: "add" }
-  | { kind: "connect"; channel: StoreChannel }
-  | { kind: "disconnect"; store: ChannelStore };
+type Dialog = { kind: "none" } | { kind: "add" } | { kind: "connect"; channel: StoreChannel } | { kind: "disconnect"; store: ChannelStore };
 
 const CHANNELS: StoreChannel[] = ["Shopify", "eBay"];
 
@@ -75,7 +71,7 @@ export function ChannelsScreen({ state = null }: { state?: string | null }) {
       </div>
 
       {stores.length > 0 && (
-        <div className="flex items-center gap-2.5 rounded-card bg-teal-50 px-5 py-4">
+        <div className="flex items-center gap-2.5 rounded-card bg-teal-50 px-4 py-4 sm:px-5">
           <InfoIcon size={18} className="shrink-0 text-teal-500" />
           <p className="type-15 text-navy-900">
             Products go to all connected stores. You can choose stores for each batch on the Preview &amp; publish step.
@@ -83,11 +79,7 @@ export function ChannelsScreen({ state = null }: { state?: string | null }) {
         </div>
       )}
 
-      <AddStoreModal
-        open={dialog.kind === "add"}
-        onClose={close}
-        onPick={(channel) => setDialog({ kind: "connect", channel })}
-      />
+      <AddStoreModal open={dialog.kind === "add"} onClose={close} onPick={(channel) => setDialog({ kind: "connect", channel })} />
       <ConnectShopifyModal
         open={dialog.kind === "connect" && dialog.channel === "Shopify"}
         stores={stores}
@@ -125,33 +117,43 @@ function StatusLabel({ connected }: { connected: boolean }) {
 
 function StoreCard({ store, onDisconnect }: { store: ChannelStore; onDisconnect: () => void }) {
   return (
-    <section aria-label={`${store.channel} store ${store.name}`} className="flex items-center gap-6 rounded-card border border-grey-200 bg-white p-7">
-      <ChannelLogo channel={store.channel} />
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <div className="flex items-center gap-3">
-          <h2 className="type-section text-navy-900">{channelInfo[store.channel].name}</h2>
-          <StatusLabel connected />
+    <section
+      aria-label={`${store.channel} store ${store.name}`}
+      className="flex flex-col gap-5 rounded-card border border-grey-200 bg-white p-5 sm:p-6 xl:flex-row xl:items-center xl:gap-6 xl:p-7"
+    >
+      {/* Below 1280 px the buttons go under the store details. */}
+      <div className="flex min-w-0 flex-1 items-start gap-4 sm:items-center sm:gap-6">
+        <ChannelLogo channel={store.channel} />
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h2 className="type-section text-navy-900">{channelInfo[store.channel].name}</h2>
+            <StatusLabel connected />
+          </div>
+          <p className="break-all type-15 text-grey-600">{store.channel === "Shopify" ? store.url : store.name}</p>
+          <dl className="flex flex-wrap gap-x-6 gap-y-2 sm:gap-x-8">
+            <Stat label="Products published" value={formatNumber(store.products)} />
+            <Stat
+              label="Failed to import"
+              value={
+                store.failedToImport > 0 ? (
+                  <Link href="/batches" title="Fix in Generated batches" className="hover:text-teal-500 hover:underline">
+                    {formatNumber(store.failedToImport)}
+                  </Link>
+                ) : (
+                  "0"
+                )
+              }
+            />
+            <Stat label="Last sync" value={store.lastSync} />
+          </dl>
         </div>
-        <p className="type-15 text-grey-600">{store.channel === "Shopify" ? store.url : store.name}</p>
-        <dl className="flex gap-8">
-          <Stat label="Products published" value={formatNumber(store.products)} />
-          <Stat
-            label="Failed to import"
-            value={
-              store.failedToImport > 0 ? (
-                <Link href="/batches" title="Fix in Generated batches" className="hover:text-teal-500 hover:underline">
-                  {formatNumber(store.failedToImport)}
-                </Link>
-              ) : (
-                "0"
-              )
-            }
-          />
-          <Stat label="Last sync" value={store.lastSync} />
-        </dl>
       </div>
-      <div className="flex items-center gap-4">
-        <button type="button" onClick={onDisconnect} className="type-15-bold text-red-500 hover:opacity-80">
+      <div className="flex items-center justify-between gap-4 border-t border-grey-200 pt-4 sm:justify-end xl:border-0 xl:pt-0">
+        <button
+          type="button"
+          onClick={onDisconnect}
+          className="relative type-15-bold text-red-500 after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] hover:opacity-80"
+        >
           Disconnect
         </button>
         {/* TODO(api): store settings page (price rules, collections) when it is designed. */}
@@ -166,7 +168,7 @@ function StoreCard({ store, onDisconnect }: { store: ChannelStore; onDisconnect:
 function Stat({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5">
-      <dt className="type-13-semibold text-grey-600">{label}</dt>
+      <dt className="whitespace-nowrap type-13-semibold text-grey-600">{label}</dt>
       <dd className="text-[16px] font-bold leading-[22px] text-navy-900">{value}</dd>
     </div>
   );
@@ -174,16 +176,21 @@ function Stat({ label, value }: { label: string; value: ReactNode }) {
 
 function NotConnectedCard({ channel, primary, onConnect }: { channel: StoreChannel; primary: boolean; onConnect: () => void }) {
   return (
-    <section aria-label={`${channel}, not connected`} className="flex items-center gap-6 rounded-card border border-grey-200 bg-white p-7">
-      <ChannelLogo channel={channel} />
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <div className="flex items-center gap-3">
-          <h2 className="type-section text-navy-900">{channelInfo[channel].name}</h2>
-          <StatusLabel connected={false} />
+    <section
+      aria-label={`${channel}, not connected`}
+      className="flex flex-col gap-5 rounded-card border border-grey-200 bg-white p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6 xl:p-7"
+    >
+      <div className="flex min-w-0 flex-1 items-start gap-4 sm:items-center sm:gap-6">
+        <ChannelLogo channel={channel} />
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h2 className="type-section text-navy-900">{channelInfo[channel].name}</h2>
+            <StatusLabel connected={false} />
+          </div>
+          <p className="type-15 text-grey-600">{channelInfo[channel].pitch}</p>
         </div>
-        <p className="type-15 text-grey-600">{channelInfo[channel].pitch}</p>
       </div>
-      <Button variant={primary ? "primary" : "outline"} onClick={onConnect}>
+      <Button variant={primary ? "primary" : "outline"} onClick={onConnect} className="w-full sm:w-auto">
         Connect {channel}
       </Button>
     </section>

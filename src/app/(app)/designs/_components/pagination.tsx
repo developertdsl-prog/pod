@@ -33,7 +33,7 @@ export function Pagination({
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const to = Math.min(total, page * pageSize);
   return (
-    <div className={cn("flex items-center justify-between", className)}>
+    <div className={cn("flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between", className)}>
       <p className="type-14 text-grey-600">
         Showing {from} to {to} of {total.toLocaleString("en-US")} {noun}
       </p>
@@ -41,7 +41,7 @@ export function Pagination({
         <nav aria-label="Pages" className="flex gap-2.5">
           {pageItems(page, pages).map((item, i) =>
             item === "gap" ? (
-              <span key={`gap-${i}`} aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-grey-100 type-14-bold text-navy-900">
+              <span key={`gap-${i}`} aria-hidden="true" className="flex size-10 items-center justify-center rounded-full bg-grey-100 type-14-bold text-navy-900 xl:size-9">
                 ...
               </span>
             ) : (
@@ -52,7 +52,7 @@ export function Pagination({
                 aria-label={`Page ${item}`}
                 onClick={() => onChange(item)}
                 className={cn(
-                  "flex size-9 items-center justify-center rounded-full type-14-bold transition-colors",
+                  "flex size-10 items-center justify-center rounded-full type-14-bold transition-colors xl:size-9",
                   item === page ? "bg-coral-500 text-white" : "bg-grey-100 text-navy-900 hover:bg-grey-200",
                 )}
               >
