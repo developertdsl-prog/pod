@@ -29,7 +29,7 @@ export function FieldWrapper({ label, hint, error, htmlFor, className, children 
       )}
       {children}
       {error ? (
-        <p role="alert" className="type-13-semibold text-red-500">
+        <p role="alert" className="mt-2 type-13-semibold text-red-500">
           {error}
         </p>
       ) : hint ? (
