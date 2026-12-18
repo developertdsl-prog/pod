@@ -39,7 +39,19 @@ Or deploy from this folder with the CLI: `npx vercel` (preview) and `npx vercel 
 | `/settings` | Settings | |
 | any unknown URL | Page not found | |
 
-States that mock data can't reach naturally (empty lists, payment failed and so on) open with a `?state=` query parameter. Each page's file comments list the values it accepts.
+Every state can be reached by clicking through. States that mock data can't reach naturally also open directly with a URL:
+
+| Page | URLs |
+| --- | --- |
+| Dashboard | `/dashboard?state=new-user` |
+| Create batch, step 1 | `/create?state=uploading`, `/create?state=uploaded-with-errors`, `/create?state=batch-picked`, `/create?mode=ai&state=first-time`, `…&state=generated`, `…&state=copy-from-a-link`, `…&state=generating`, `…&state=not-enough-tokens`, `…&state=generation-failed` |
+| Create batch, steps 2 and 3 | `/create/products?state=no-phone-model`, `/create/publish?state=default-description`, `…?state=no-store`, `…?state=publishing`, `…?state=done` |
+| My designs | `/designs?state=empty`, `/designs?q=unicorn` (nothing found) |
+| Generated batches | `/batches?state=empty`, `/batches?fix=funny-dogs`, `/batches/funny-dogs?fix=title`, `/batches/funny-dogs?fix=all` |
+| Orders, Payments | `/orders?state=empty`, `/payments?state=empty` |
+| Buy tokens | `/tokens?state=success`, `/tokens?state=failed` |
+| Channels | `/channels?state=no-stores`, `…?state=connect-shopify`, `…?state=disconnect` |
+| Settings | `/settings?state=change-password` |
 
 ## Project structure
 
