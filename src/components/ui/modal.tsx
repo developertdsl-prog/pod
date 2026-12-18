@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 
@@ -25,6 +25,13 @@ export function Modal({ open, onClose, title, description, actions, width = 520,
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
+  // The element that had focus when the pop-up opened (captured before any autoFocus inside it runs).
+  const [wasOpen, setWasOpen] = useState(open);
+  const [opener, setOpener] = useState<HTMLElement | null>(null);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open && typeof document !== "undefined") setOpener(document.activeElement as HTMLElement | null);
+  }
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -32,8 +39,11 @@ export function Modal({ open, onClose, title, description, actions, width = 520,
 
   useEffect(() => {
     if (!open) return;
-    const previous = document.activeElement as HTMLElement | null;
-    panelRef.current?.focus();
+    // Keep focus on a field React already autofocused inside the pop-up; otherwise focus the pop-up itself.
+    if (!panelRef.current?.contains(document.activeElement)) {
+      const target = panelRef.current?.querySelector<HTMLElement>("[data-autofocus]");
+      (target ?? panelRef.current)?.focus();
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onCloseRef.current();
     };
@@ -43,14 +53,14 @@ export function Modal({ open, onClose, title, description, actions, width = 520,
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = overflow;
-      previous?.focus?.();
+      opener?.focus?.();
     };
-  }, [open]);
+  }, [open, opener]);
 
   if (!open) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-navy-900/55 px-4 py-[120px] animate-fade-in" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-navy-900/55 px-4 pb-16 pt-[180px] animate-fade-in" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={panelRef}
         role="dialog"

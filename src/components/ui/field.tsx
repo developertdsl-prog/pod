@@ -6,8 +6,8 @@ import { cn } from "@/lib/cn";
 
 /** Shared box styles for inputs, selects and textareas (Figma: Input → Field). */
 export const fieldBox =
-  "w-full rounded-field border border-grey-200 bg-white px-3.5 py-3 type-15 text-navy-900 outline-none transition-colors placeholder:text-grey-400 focus:border-[1.5px] focus:border-teal-500 focus:px-[13.5px] focus:py-[11.5px] focus-visible:outline-none disabled:bg-grey-100 disabled:text-grey-400";
-export const fieldBoxError = "border-[1.5px] border-red-500 px-[13.5px] py-[11.5px] focus:border-red-500";
+  "w-full rounded-field border border-grey-200 bg-white px-3.5 py-3 type-15 text-navy-900 outline-none transition-colors placeholder:text-grey-400 focus:border-[1.5px] focus:border-teal-500 focus:px-[13.5px] focus:py-[11.5px] focus-visible:outline-none disabled:bg-grey-100 disabled:text-grey-400 aria-invalid:focus:border-red-500";
+export const fieldBoxError = "border-[1.5px] border-red-500 px-[13.5px] py-[11.5px]";
 
 type FieldWrapperProps = {
   label?: ReactNode;
@@ -77,6 +77,7 @@ export function Select({ label, error, wrapperClassName, className, id, children
     <FieldWrapper label={label} error={error} htmlFor={inputId} className={wrapperClassName}>
       <select
         id={inputId}
+        aria-invalid={error ? true : undefined}
         className={cn(
           fieldBox,
           "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22><path d=%22M4 6l4 4 4-4%22 stroke=%22%231E2B45%22 stroke-width=%221.5%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>')] bg-[right_14px_center] bg-no-repeat pr-10",
