@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 
@@ -21,7 +21,11 @@ type ModalProps = {
  * Figma: pop-up window. Centered over navy/900 at 55% opacity, 40 px padding, 12 px radius.
  * Closes with the cross, the Cancel button (pass onClose to it) and the Esc key.
  */
+const subscribeNoop = () => () => {};
+
 export function Modal({ open, onClose, title, description, actions, width = 520, className, children }: ModalProps) {
+  // Portals need document.body, so render only in the browser after hydration.
+  const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
@@ -57,7 +61,7 @@ export function Modal({ open, onClose, title, description, actions, width = 520,
     };
   }, [open, opener]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-navy-900/55 px-4 pb-16 pt-[180px] animate-fade-in" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
