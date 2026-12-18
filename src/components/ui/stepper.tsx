@@ -21,6 +21,7 @@ export function Step({ number, label, state, href }: { number: number; label: st
       <span
         className={cn(
           "text-[16px] leading-[22px]",
+          state !== "active" && "hidden sm:inline",
           state === "done" && "font-semibold text-teal-500",
           state === "active" && "font-bold text-navy-900",
           state === "upcoming" && "font-semibold text-grey-600",
@@ -30,7 +31,7 @@ export function Step({ number, label, state, href }: { number: number; label: st
       </span>
     </>
   );
-  const cls = "flex flex-1 items-center gap-3 px-1 pb-4 pt-3.5";
+  const cls = "flex items-center gap-3 px-1 pb-4 pt-3.5 sm:flex-1";
   if (href && state === "done")
     return (
       <Link href={href} className={cn(cls, "hover:opacity-80")}>
@@ -53,7 +54,7 @@ const STEPS = [
 /** The Create batch stepper. `current` is 1, 2 or 3; pass 4 to show all steps as done. */
 export function CreateBatchStepper({ current }: { current: 1 | 2 | 3 | 4 }) {
   return (
-    <nav aria-label="Create batch steps" className="flex gap-4">
+    <nav aria-label="Create batch steps" className="flex gap-3 sm:gap-4">
       {STEPS.map((s, i) => {
         const n = i + 1;
         const state: StepState = n < current ? "done" : n === current ? "active" : "upcoming";

@@ -7,6 +7,7 @@ import { BellIcon, ChevronIcon, TokenIcon, UserIcon } from "@/components/icons";
 import { notifications as initialNotifications, user, formatNumber } from "@/lib/data";
 import { cn } from "@/lib/cn";
 import { HeaderDropdown } from "./dropdown";
+import { MobileNav } from "./mobile-nav";
 
 const dotTone = { red: "bg-red-500", green: "bg-green-500", coral: "bg-coral-500", teal: "bg-teal-500" } as const;
 
@@ -16,19 +17,22 @@ export function Header() {
   const unread = items.filter((n) => n.unread).length;
 
   return (
-    <header className="flex h-16 items-center justify-between bg-teal-500 px-8">
-      <Link href="/dashboard" aria-label="Brandshipper dashboard">
-        <Image src="/brand/logo-white.svg" alt="Brandshipper" width={200} height={27} priority />
-      </Link>
+    <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-3 bg-teal-500 px-4 sm:px-6 lg:static lg:px-8">
+      <div className="flex min-w-0 items-center gap-2">
+        <MobileNav />
+        <Link href="/dashboard" aria-label="Brandshipper dashboard" className="shrink-0">
+          <Image src="/brand/logo-white.svg" alt="Brandshipper" width={200} height={27} priority className="h-auto w-[150px] sm:w-[200px]" />
+        </Link>
+      </div>
 
-      <div className="flex items-center gap-8">
+      <div className="flex items-center gap-5 sm:gap-8">
         <HeaderDropdown
           label={unread ? `Notifications, ${unread} unread` : "Notifications"}
           width={400}
           button={
             <>
               <BellIcon className="text-white" />
-              Notifications
+              <span className="hidden md:inline">Notifications</span>
             </>
           }
         >
@@ -76,7 +80,7 @@ export function Header() {
           button={
             <>
               <UserIcon className="text-white" />
-              My account
+              <span className="hidden md:inline">My account</span>
               <ChevronIcon className="text-white" />
             </>
           }

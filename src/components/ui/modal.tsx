@@ -64,7 +64,7 @@ export function Modal({ open, onClose, title, description, actions, width = 520,
   if (!open || !mounted) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-navy-900/55 px-4 pb-16 pt-[180px] animate-fade-in" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-navy-900/55 px-3 pb-10 pt-6 animate-fade-in sm:px-4 sm:pb-16 sm:pt-[120px] lg:pt-[180px]" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={panelRef}
         role="dialog"
@@ -72,7 +72,7 @@ export function Modal({ open, onClose, title, description, actions, width = 520,
         aria-labelledby={titleId}
         tabIndex={-1}
         style={{ maxWidth: width }}
-        className={cn("flex w-full flex-col gap-5 rounded-popup bg-white p-10 shadow-popup outline-none", className)}
+        className={cn("flex w-full flex-col gap-5 rounded-popup bg-white p-6 shadow-popup outline-none sm:p-10", className)}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1.5">
@@ -86,7 +86,7 @@ export function Modal({ open, onClose, title, description, actions, width = 520,
           </button>
         </div>
         {children}
-        {actions && <div className="flex items-center justify-end gap-4">{actions}</div>}
+        {actions && <div className="flex flex-wrap items-center justify-end gap-4">{actions}</div>}
       </div>
     </div>,
     document.body,

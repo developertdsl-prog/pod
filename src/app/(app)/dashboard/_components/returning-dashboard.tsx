@@ -12,7 +12,7 @@ export function ReturningDashboard() {
 
   return (
     <div className="flex flex-col gap-7">
-      <section className="flex items-center justify-between gap-6 rounded-popup bg-teal-500 px-10 py-9">
+      <section className="flex flex-col items-start gap-5 rounded-popup bg-teal-500 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-10 sm:py-9">
         <div className="flex flex-col gap-2 text-white">
           <h1 className="type-banner">Welcome back, {user.firstName}</h1>
           <p className="type-17-semibold">You have 12 new orders</p>
@@ -20,14 +20,14 @@ export function ReturningDashboard() {
         <Button href="/create">Create batch</Button>
       </section>
 
-      <div className="grid grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4">
         <StatCard title="Products live" value="3,200" valueClassName="text-teal-500" note={`In ${stores.length} stores`} />
         <StatCard title="New orders" value={12} valueClassName="text-coral-500" note="Sent to print automatically" />
         <StatCard title="Not uploaded" value={failed} valueClassName="text-red-500" note="Fix in Generated batches" noteHref="/batches" />
         <StatCard title="AI tokens" value={formatNumber(user.tokens)} note="Buy tokens" noteHref="/tokens" />
       </div>
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid gap-6 xl:grid-cols-2">
         <Panel title="Recent orders" action={<TextLink href="/orders">See all</TextLink>}>
           <ul>
             {recentOrders.map((o) => (
@@ -78,9 +78,9 @@ export function ReturningDashboard() {
 
       <section className="flex flex-col gap-5">
         <h2 className="type-section text-navy-900">Top selling products</h2>
-        <div className="grid grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4">
           {topProducts.map((p) => (
-            <div key={p.name} className="flex flex-col items-center gap-1.5 rounded-card border border-grey-200 p-5">
+            <div key={p.name} className="flex flex-col items-center gap-1.5 rounded-card border border-grey-200 p-3 sm:p-5">
               <PhoneCase />
               <div className="flex flex-col items-center gap-[3px] py-2.5 text-center">
                 <p className="type-15-bold text-navy-900">{p.name}</p>

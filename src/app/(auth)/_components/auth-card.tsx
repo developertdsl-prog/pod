@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 /** Figma: Login popup. 440 px wide, 48/40/40/40 padding, logo, title and a line under it. */
 export function AuthCard({ title, subtitle, children }: { title: string; subtitle?: ReactNode; children: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-5 rounded-popup bg-white px-10 pb-10 pt-12 shadow-login">
+    <div className="flex flex-col items-center gap-5 rounded-popup bg-white px-6 pb-8 pt-10 shadow-login sm:px-10 sm:pb-10 sm:pt-12">
       <Image src="/brand/logo-color.svg" alt="Brandshipper" width={200} height={27} priority />
       <div className="flex flex-col items-center gap-1.5 text-center">
         <h1 className="type-page text-navy-900">{title}</h1>

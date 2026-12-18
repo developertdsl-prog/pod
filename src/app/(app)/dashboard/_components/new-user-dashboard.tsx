@@ -41,7 +41,7 @@ const STEPS: Array<{ icon: ReactNode; title: string; text: string; actions: Reac
 export function NewUserDashboard() {
   return (
     <div className="flex flex-col gap-7">
-      <section className="flex flex-col gap-2 rounded-popup bg-teal-500 px-10 py-9 text-white">
+      <section className="flex flex-col gap-2 rounded-popup bg-teal-500 px-6 py-7 text-white sm:px-10 sm:py-9">
         <h1 className="type-banner">Welcome to Brandshipper, {user.firstName}</h1>
         <p className="type-17-semibold">Three steps and your first products are live</p>
       </section>
@@ -50,13 +50,13 @@ export function NewUserDashboard() {
         <h2 className="type-empty text-navy-900">Get started</h2>
         <ol className="flex flex-col gap-4">
           {STEPS.map((s) => (
-            <li key={s.title} className="flex items-center gap-5 rounded-card border border-grey-200 px-7 py-6">
+            <li key={s.title} className="flex flex-col items-start gap-4 rounded-card border border-grey-200 px-5 py-5 sm:flex-row sm:items-center sm:gap-5 sm:px-7 sm:py-6">
               <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-teal-50">{s.icon}</span>
               <span className="flex flex-1 flex-col gap-1">
                 <span className="type-card text-navy-900">{s.title}</span>
                 <span className="type-15 text-grey-600">{s.text}</span>
               </span>
-              <span className="flex items-center gap-3">{s.actions}</span>
+              <span className="flex flex-wrap items-center gap-3">{s.actions}</span>
             </li>
           ))}
         </ol>

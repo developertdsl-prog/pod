@@ -95,7 +95,7 @@ export function Select({ label, error, wrapperClassName, className, id, children
 /** Figma: Search field. Searches while the user types. */
 export function SearchField({ className, ...props }: ComponentProps<"input">) {
   return (
-    <div className={cn("relative w-[340px]", className)}>
+    <div className={cn("relative w-full sm:w-[340px]", className)}>
       <input
         type="search"
         placeholder="Search"

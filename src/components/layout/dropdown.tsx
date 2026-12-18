@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /** A header button that opens a dropdown panel. Closes on outside click, Esc and navigation. */
@@ -46,8 +46,8 @@ export function HeaderDropdown({
       </button>
       {open && (
         <div
-          style={{ width }}
-          className="absolute -right-2 top-[calc(100%+28px)] z-40 overflow-hidden rounded-dropdown border border-grey-200 bg-white shadow-dropdown animate-fade-in"
+          style={{ "--dropdown-width": `${width}px` } as CSSProperties}
+          className="fixed inset-x-3 top-[70px] z-40 max-h-[calc(100dvh-86px)] overflow-y-auto rounded-dropdown border border-grey-200 bg-white shadow-dropdown animate-fade-in sm:absolute sm:inset-x-auto sm:-right-2 sm:top-[calc(100%+28px)] sm:w-(--dropdown-width)"
         >
           {children(() => setOpen(false))}
         </div>

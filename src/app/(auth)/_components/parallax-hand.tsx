@@ -29,7 +29,7 @@ export function ParallaxHand() {
   }, []);
 
   return (
-    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute -bottom-3 -right-[206px] h-[520px] w-[648px] transition-transform duration-300 ease-out">
+    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute -bottom-3 -right-[206px] hidden h-[520px] w-[648px] transition-transform duration-300 ease-out md:block">
       <Image src="/images/login-hand.png" alt="" fill sizes="648px" className="object-contain" priority />
     </div>
   );

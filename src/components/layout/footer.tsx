@@ -21,9 +21,9 @@ const SOCIAL = [
 /** Figma: Footer. The same on every page, 274 px high, bird pattern over teal. */
 export function Footer() {
   return (
-    <footer className="flex flex-col items-center gap-[22px] bg-teal-footer bg-[url('/images/footer-pattern.png')] bg-size-[318px_auto] bg-repeat pb-9 pt-11">
+    <footer className="flex flex-col items-center gap-[22px] px-4 bg-teal-footer bg-[url('/images/footer-pattern.png')] bg-size-[318px_auto] bg-repeat pb-9 pt-11">
       <Image src="/brand/logo-bird.svg" alt="" width={64} height={47} />
-      <nav aria-label="Footer" className="flex gap-[38px]">
+      <nav aria-label="Footer" className="flex max-w-[798px] flex-wrap justify-center gap-x-6 gap-y-3 md:gap-x-[38px]">
         {LINKS.map((l) => (
           <Link key={l.href} href={l.href} className="type-17-semibold text-white hover:underline">
             {l.label}
@@ -55,7 +55,7 @@ export function Footer() {
           G+
         </a>
       </div>
-      <p className="type-13 text-white/70">© 2026 Brandshipper. All rights reserved</p>
+      <p className="text-center type-13 text-white/70">© 2026 Brandshipper. All rights reserved</p>
     </footer>
   );
 }

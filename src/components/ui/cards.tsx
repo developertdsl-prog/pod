@@ -148,11 +148,11 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col items-center gap-4 rounded-popup bg-grey-100 px-10 py-20 text-center", className)}>
+    <div className={cn("flex flex-col items-center gap-4 rounded-popup bg-grey-100 px-5 py-12 text-center sm:px-10 sm:py-20", className)}>
       <div className="flex size-20 items-center justify-center rounded-full bg-teal-50">{icon}</div>
       <h2 className="type-empty text-navy-900">{title}</h2>
       {text && <p className="max-w-[440px] type-15 text-grey-600">{text}</p>}
-      {actions && <div className="mt-0 flex items-center gap-4">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center justify-center gap-4">{actions}</div>}
     </div>
   );
 }
@@ -170,7 +170,7 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <section className={cn("rounded-card border border-grey-200 bg-white p-6", className)}>
+    <section className={cn("rounded-card border border-grey-200 bg-white p-4 sm:p-6", className)}>
       {(title || action) && (
         <div className="flex items-center justify-between pb-3">
           {title && <h2 className="type-card text-navy-900">{title}</h2>}
